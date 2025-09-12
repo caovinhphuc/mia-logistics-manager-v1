@@ -10,6 +10,8 @@
 [![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.9.0-purple.svg)](https://redux-toolkit.js.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4.17-cyan.svg)](https://tailwindcss.com/)
 [![SCSS](https://img.shields.io/badge/SCSS-Sass-orange.svg)](https://sass-lang.com/)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)](https://github.com/your-username/mia-vn)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
@@ -28,6 +30,9 @@
 - **👥 Quản lý khách hàng**: Thông tin khách hàng và lịch sử mua hàng
 - **🎨 Giao diện hiện đại**: UI/UX trực quan với theme màu cam chuyên nghiệp
 - **📱 Responsive**: Tối ưu cho mọi thiết bị (desktop, tablet, mobile)
+- **⌨️ Keyboard shortcuts**: Hỗ trợ phím tắt (Ctrl+B để toggle sidebar)
+- **💾 Persistent state**: Lưu trạng thái sidebar vào localStorage
+- **🎭 Smooth animations**: Hiệu ứng chuyển động mượt mà và chuyên nghiệp
 
 ---
 
@@ -43,7 +48,7 @@
 
 ### Styling & UI
 
-- **SCSS/Sass** - CSS preprocessor với design system
+- **SCSS/Sass 1.92.1** - CSS preprocessor với design system
 - **Tailwind CSS 3.4.17** - Utility-first CSS framework
 - **PostCSS & Autoprefixer** - CSS processing và browser compatibility
 - **Ant Design Icons 6.0.2** - Icon library
@@ -53,8 +58,8 @@
 - **ESLint** - Code linting và quality
 - **Prettier** - Code formatting
 - **Stylelint** - CSS/SCSS linting
-- **Husky & lint-staged** - Git hooks
-- **Webpack CLI** - Module bundling
+- **Webpack CLI 6.0.1** - Module bundling
+- **PostCSS CLI 11.0.1** - CSS processing
 
 ### Testing & Quality
 
@@ -66,7 +71,6 @@
 ### Build & Deployment
 
 - **React Scripts 5.0.1** - Build tooling
-- **PostCSS CLI** - CSS processing
 - **Semantic Release** - Automated versioning
 - **Renovate** - Dependency updates
 
@@ -121,22 +125,51 @@ npm run format
 ```
 mia-vn/
 ├── public/                 # Static files
+│   ├── index.html         # HTML template (lang="vi")
+│   ├── manifest.json      # PWA manifest
+│   └── favicon.ico        # App icon
 ├── src/
 │   ├── components/         # React components
 │   │   ├── atoms/         # Basic UI components
+│   │   │   ├── Button/    # Button component
+│   │   │   ├── Icon/      # Icon component
+│   │   │   └── LoadingSpinner/ # Loading component
 │   │   ├── molecules/     # Composite components
 │   │   ├── organisms/     # Complex components
+│   │   │   ├── Header/    # Header với user info
+│   │   │   └── Sidebar/   # Sidebar với navigation
 │   │   ├── templates/     # Layout templates
+│   │   │   ├── MainLayout/    # Main app layout
+│   │   │   └── AuthLayout/    # Auth pages layout
 │   │   └── features/      # Feature-specific components
+│   │       ├── auth/      # Authentication
+│   │       ├── dashboard/ # Dashboard
+│   │       ├── products/  # Products management
+│   │       ├── orders/    # Orders management
+│   │       └── customers/ # Customers management
 │   ├── pages/             # Page components
+│   │   ├── LoginPage.tsx      # Đăng nhập
+│   │   ├── RegisterPage.tsx   # Đăng ký
+│   │   ├── DashboardPage.tsx  # Dashboard
+│   │   └── ...               # Các trang khác
 │   ├── services/          # API services
+│   │   └── authService.ts # Authentication service
 │   ├── store/             # Redux store
+│   │   └── index.ts       # Store configuration
 │   ├── styles/            # Global styles & design system
+│   │   ├── variables.scss # CSS variables
+│   │   ├── mixins.scss    # SCSS mixins
+│   │   ├── theme.ts       # Theme configuration
+│   │   └── globals.scss   # Global styles
 │   ├── types/             # TypeScript type definitions
-│   └── utils/             # Utility functions
+│   │   └── authTypes.ts   # Auth types
+│   ├── routes.ts          # Route configuration
+│   ├── App.tsx            # Main app component
+│   └── index.tsx          # App entry point
 ├── package.json
 ├── tsconfig.json
 ├── tailwind.config.js
+├── postcss.config.js
 └── README.md
 ```
 
@@ -149,6 +182,8 @@ Dự án sử dụng design system nhất quán với:
 - **Spacing**: 8-point grid system
 - **Components**: Atomic design methodology
 - **Responsive**: Mobile-first approach
+- **Animations**: Smooth transitions với cubic-bezier
+- **Icons**: Ant Design Icons library
 
 ---
 
@@ -180,6 +215,19 @@ module.exports = {
     },
   },
   plugins: [],
+};
+```
+
+### PostCSS
+
+Cấu hình trong `postcss.config.js`:
+
+```javascript
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
 };
 ```
 
@@ -224,6 +272,38 @@ Dự án có thể deploy lên:
 - **AWS S3 + CloudFront**
 - **Heroku**
 
+### PWA Support
+
+Dự án đã được cấu hình PWA với:
+
+- **Manifest**: `public/manifest.json`
+- **Service Worker**: Tự động generate bởi Create React App
+- **Offline support**: Có thể hoạt động offline
+- **Install prompt**: Có thể cài đặt như app
+
+---
+
+## 🎮 Tính năng nâng cao
+
+### Keyboard Shortcuts
+
+- **Ctrl + B**: Toggle sidebar
+- **Esc**: Đóng modal/dropdown
+- **Enter**: Submit form
+
+### Persistent State
+
+- **Sidebar state**: Lưu trạng thái mở/đóng
+- **User preferences**: Lưu cài đặt người dùng
+- **Theme settings**: Lưu theme preferences
+
+### Animations & Transitions
+
+- **Smooth sidebar**: Animation mượt mà
+- **Page transitions**: Chuyển trang mượt
+- **Loading states**: Loading animations
+- **Hover effects**: Interactive feedback
+
 ---
 
 ## 🤝 Đóng góp
@@ -241,6 +321,19 @@ Dự án có thể deploy lên:
 - Format code với Prettier
 - Viết tests cho components mới
 - Update documentation
+- Sử dụng conventional commits
+
+### Commit Convention
+
+```bash
+feat: Thêm tính năng mới
+fix: Sửa lỗi
+docs: Cập nhật documentation
+style: Format code
+refactor: Refactor code
+test: Thêm tests
+chore: Cập nhật dependencies
+```
 
 ---
 
@@ -263,6 +356,24 @@ Dự án này được phát hành dưới [MIT License](LICENSE).
 - **Email**: contact@mia.vn
 - **Website**: https://mia.vn
 - **GitHub**: [Repository URL]
+
+---
+
+## 🚀 Roadmap
+
+### Version 1.1.0 (Coming Soon)
+
+- [ ] Real-time notifications
+- [ ] Advanced reporting
+- [ ] Multi-language support
+- [ ] Dark mode theme
+
+### Version 1.2.0 (Future)
+
+- [ ] Mobile app (React Native)
+- [ ] API integration
+- [ ] Advanced analytics
+- [ ] Third-party integrations
 
 ---
 
