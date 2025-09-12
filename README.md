@@ -361,6 +361,7 @@ Dự án đã được cấu hình PWA với:
 - **Status colors**: Màu sắc đa dạng cho trạng thái và TT vận chuyển
 - **Date & time formatting**: Định dạng ngày tháng và thời gian kiểu Việt Nam
 - **StatCard component**: 4 loại card thống kê với màu sắc khác nhau
+- **Button sizes**: 5 kích thước từ xs (24px) đến xl (56px)
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
@@ -391,12 +392,49 @@ Component hiển thị thống kê với 4 loại card khác nhau:
   - Hiển thị số lượng phiếu đã chuyển giao
 
 **Features:**
+
 - **Color variants**: Orange, green, blue, purple
 - **Icon support**: Clock, truck, check, more icons
 - **Details display**: 2 dòng chi tiết cho mỗi card
 - **Responsive grid**: Auto-fit layout với minmax(250px, 1fr)
 - **Hover effects**: Transform và shadow effects
 - **Statistics calculation**: Tự động tính toán từ mock data
+
+### Button Component Sizes
+
+Button component hỗ trợ 5 kích thước khác nhau:
+
+- **XS (Extra Small)**: 24px height, font-size-xxs (10px)
+  - Padding: 4px 8px, gap: 4px
+  - Icon: 12x12px, Spinner: 12x12px
+  - Phù hợp cho: Icon buttons, compact UI
+
+- **SM (Small)**: 32px height, font-size-sm (12px)
+  - Padding: 8px 12px, gap: 4px
+  - Icon: 14x14px, Spinner: 14x14px
+  - Phù hợp cho: Action buttons, form controls
+
+- **MD (Medium)**: 40px height, font-size-base (13px)
+  - Padding: 12px 16px, gap: 8px
+  - Icon: 16x16px, Spinner: 16x16px
+  - Phù hợp cho: Standard buttons (default)
+
+- **LG (Large)**: 48px height, font-size-lg (16px)
+  - Padding: 16px 24px, gap: 8px
+  - Icon: 18x18px, Spinner: 18x18px
+  - Phù hợp cho: Primary actions, CTA buttons
+
+- **XL (Extra Large)**: 56px height, font-size-xl (18px)
+  - Padding: 20px 32px, gap: 12px
+  - Icon: 20x20px, Spinner: 20x20px
+  - Phù hợp cho: Hero buttons, prominent actions
+
+**Features:**
+- **Responsive icons**: Icon size tự động theo button size
+- **Consistent spacing**: Gap và padding theo 8-point grid
+- **Loading states**: Spinner size tương ứng với button size
+- **All variants**: Primary, secondary, outline, danger
+- **Demo page**: `/button-demo` để xem tất cả sizes
 
 ### Navigation Structure
 

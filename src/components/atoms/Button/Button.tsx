@@ -1,28 +1,28 @@
 // src/components/atoms/Button/Button.tsx
-import classNames from 'classnames';
-import React from 'react';
-import styles from './Button.module.scss';
+import classNames from "classnames";
+import React from "react";
+import styles from "./Button.module.scss";
 
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "outline" | "danger";
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
   children: React.ReactNode;
   onClick?: () => void;
   disabled?: boolean;
   loading?: boolean;
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
   icon?: React.ReactNode;
   className?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   children,
   onClick,
   disabled = false,
   loading = false,
-  type = 'button',
+  type = "button",
   icon,
   className,
   ...props
@@ -32,10 +32,10 @@ export const Button: React.FC<ButtonProps> = ({
     styles[`button--${variant}`],
     styles[`button--${size}`],
     {
-      [styles['button--loading']]: loading,
-      [styles['button--disabled']]: disabled,
+      [styles["button--loading"]]: loading,
+      [styles["button--disabled"]]: disabled,
     },
-    className,
+    className
   );
 
   return (

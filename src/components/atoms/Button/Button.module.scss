@@ -54,22 +54,89 @@
   }
 
   // Sizes
+  &--xs {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-xxs);
+    height: 24px;
+    gap: var(--space-1);
+
+    .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .spinner {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
   &--sm {
     padding: var(--space-2) var(--space-3);
     font-size: var(--font-size-sm);
     height: 32px;
+    gap: var(--space-1);
+
+    .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+    }
   }
 
   &--md {
     padding: var(--space-3) var(--space-4);
     font-size: var(--font-size-base);
     height: 40px;
+    gap: var(--space-2);
+
+    .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &--lg {
     padding: var(--space-4) var(--space-6);
     font-size: var(--font-size-lg);
     height: 48px;
+    gap: var(--space-2);
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &--xl {
+    padding: var(--space-5) var(--space-8);
+    font-size: var(--font-size-xl);
+    height: 56px;
+    gap: var(--space-3);
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+    }
   }
 
   // States

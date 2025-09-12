@@ -553,10 +553,10 @@ const VoucherCKPage: React.FC = () => {
         </div>
 
         <div className={styles.actions}>
-          <Button variant="outline" icon={<Icon name="download" />}>
+          <Button variant="outline" size="sm" icon={<Icon name="download" />}>
             Xuất Excel
           </Button>
-          <Button variant="primary" icon={<Icon name="add" />}>
+          <Button variant="primary" size="sm" icon={<Icon name="add" />}>
             Tạo phiếu chuyển kho
           </Button>
         </div>

@@ -13,6 +13,7 @@ import VoucherPOPage from "./pages/VoucherPOPage";
 import VoucherCKPage from "./pages/VoucherCKPage";
 import VoucherSOPage from "./pages/VoucherSOPage";
 import VoucherBHPage from "./pages/VoucherBHPage";
+import ButtonDemoPage from "./pages/ButtonDemoPage";
 
 export const router = createBrowserRouter([
   {
@@ -60,6 +61,10 @@ export const router = createBrowserRouter([
       {
         path: "vouchers/bh",
         element: React.createElement(VoucherBHPage),
+      },
+      {
+        path: "button-demo",
+        element: React.createElement(ButtonDemoPage),
       },
     ],
   },
