@@ -34,9 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
       className={`${styles.header} ${!sidebarOpen ? styles.headerSidebarClosed : ""}`}
     >
       <div className={styles.leftSection}>
-        <div className={styles.brandSection}>
-          <h1 className={styles.pageTitle}>🏢 MIA.vn</h1>
-        </div>
+        {/* Logo removed - using sidebar logo instead */}
       </div>
 
       <div className={styles.rightSection}>

@@ -32,6 +32,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-6);
+  flex: 1; // Take up available space
 }
 
 // Menu button removed - now using logo click in sidebar
