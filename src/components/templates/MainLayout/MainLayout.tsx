@@ -44,8 +44,13 @@ export const MainLayout: React.FC = () => {
         isOpen={sidebarOpen}
         onToggle={() => setSidebarOpen(!sidebarOpen)}
       />
-      <div className={styles.main}>
-        <Header onMenuToggle={() => setSidebarOpen(!sidebarOpen)} />
+      <div
+        className={`${styles.main} ${!sidebarOpen ? styles.mainSidebarClosed : ""}`}
+      >
+        <Header
+          onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+          sidebarOpen={sidebarOpen}
+        />
         <main className={styles.content}>
           <Outlet />
         </main>

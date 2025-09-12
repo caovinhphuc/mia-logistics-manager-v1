@@ -1,32 +1,38 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import AuthService from '../../../services/authService'
-import { Button } from '../../atoms/Button'
-import { Icon } from '../../atoms/Icon'
-import styles from './Header.module.scss'
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AuthService from "../../../services/authService";
+import { Button } from "../../atoms/Button";
+import { Icon } from "../../atoms/Icon";
+import styles from "./Header.module.scss";
 
 interface HeaderProps {
-  onMenuToggle: () => void
+  onMenuToggle: () => void;
+  sidebarOpen?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
-  const navigate = useNavigate()
-  const [user] = useState(AuthService.getCurrentUser())
+export const Header: React.FC<HeaderProps> = ({
+  onMenuToggle,
+  sidebarOpen = true,
+}) => {
+  const navigate = useNavigate();
+  const [user] = useState(AuthService.getCurrentUser());
 
   const handleLogout = async () => {
     try {
-      const session = AuthService.getCurrentSession()
-      await AuthService.logout(session?.session_id)
-      navigate('/auth/login')
+      const session = AuthService.getCurrentSession();
+      await AuthService.logout(session?.session_id);
+      navigate("/auth/login");
     } catch (error) {
-      console.error('Logout error:', error)
+      console.error("Logout error:", error);
       // Force logout even if API call fails
-      navigate('/auth/login')
+      navigate("/auth/login");
     }
-  }
+  };
 
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${!sidebarOpen ? styles.headerSidebarClosed : ""}`}
+    >
       <div className={styles.leftSection}>
         <Button
           variant="outline"
@@ -67,12 +73,12 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
         <div className={styles.userSection}>
           <div className={styles.userInfo}>
             <span className={styles.userName}>
-              {user?.name || 'Admin User'}
+              {user?.name || "Admin User"}
             </span>
             <span className={styles.userRole}>
-              {user?.role === 'admin'
-                ? 'Quản trị viên'
-                : user?.department || 'Nhân viên'}
+              {user?.role === "admin"
+                ? "Quản trị viên"
+                : user?.department || "Nhân viên"}
             </span>
           </div>
           <div className={styles.avatar}>
@@ -91,5 +97,5 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
         </Button>
       </div>
     </header>
-  )
-}
+  );
+};

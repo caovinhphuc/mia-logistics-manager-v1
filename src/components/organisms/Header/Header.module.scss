@@ -15,9 +15,16 @@
   justify-content: space-between;
   padding: 0 var(--space-6);
   z-index: 999;
+  transition: left 0.3s ease;
 
   @include desktop {
     left: var(--sidebar-width);
+  }
+}
+
+.headerSidebarClosed {
+  @include desktop {
+    left: 0;
   }
 }
 
