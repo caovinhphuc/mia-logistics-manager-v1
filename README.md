@@ -356,6 +356,8 @@ Dự án đã được cấu hình PWA với:
 - **Ultra compact design**: Font size rất nhỏ cho table và components
 - **Single line layout**: Thời gian và warehouse info chỉ 1-2 dòng
 - **Text overflow**: Ellipsis cho text dài
+- **Checkbox selection**: Tick checkbox cho tất cả các hàng
+- **Status colors**: Màu sắc đa dạng cho trạng thái và TT vận chuyển
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 

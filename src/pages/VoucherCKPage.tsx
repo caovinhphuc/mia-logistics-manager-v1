@@ -192,13 +192,27 @@ const mockTransferVouchers: TransferVoucher[] = [
 const VoucherCKPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
   const columns: TableColumn<TransferVoucher>[] = [
     {
       key: "checkbox",
       title: "",
       align: "center",
-      render: () => <input type="checkbox" className={styles.checkbox} />,
+      render: (_, record) => (
+        <input
+          type="checkbox"
+          className={styles.checkbox}
+          checked={selectedRows.includes(record.id)}
+          onChange={(e) => {
+            if (e.target.checked) {
+              setSelectedRows([...selectedRows, record.id]);
+            } else {
+              setSelectedRows(selectedRows.filter((id) => id !== record.id));
+            }
+          }}
+        />
+      ),
     },
     {
       key: "voucherCode",
@@ -313,15 +327,21 @@ const VoucherCKPage: React.FC = () => {
           export_transfer: {
             label: "Xuất chuyển kho",
             variant: "warning" as const,
+            className: styles.statusExport,
           },
           request_transfer: {
             label: "Đề nghị chuyển kho",
-            variant: "warning" as const,
+            variant: "info" as const,
+            className: styles.statusRequest,
           },
         };
         const config = statusConfig[value as keyof typeof statusConfig];
         return (
-          <Badge variant={config.variant} size="sm">
+          <Badge
+            variant={config.variant}
+            size="sm"
+            className={config.className}
+          >
             {config.label}
           </Badge>
         );
@@ -334,19 +354,29 @@ const VoucherCKPage: React.FC = () => {
       align: "center",
       render: (value) => {
         const statusConfig = {
-          in_transfer: { label: "Đang chuyển giao", variant: "info" as const },
+          in_transfer: {
+            label: "Đang chuyển giao",
+            variant: "success" as const,
+            className: styles.shippingInTransfer,
+          },
           waiting_transfer: {
             label: "Chờ chuyển giao",
-            variant: "info" as const,
+            variant: "warning" as const,
+            className: styles.shippingWaiting,
           },
           waiting_package_notification: {
             label: "Chờ báo kiện",
-            variant: "warning" as const,
+            variant: "error" as const,
+            className: styles.shippingWaitingNotification,
           },
         };
         const config = statusConfig[value as keyof typeof statusConfig];
         return (
-          <Badge variant={config.variant} size="sm">
+          <Badge
+            variant={config.variant}
+            size="sm"
+            className={config.className}
+          >
             {config.label}
           </Badge>
         );

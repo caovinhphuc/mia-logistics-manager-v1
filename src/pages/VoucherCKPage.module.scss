@@ -72,10 +72,21 @@
 
 // Checkbox styling
 .checkbox {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   cursor: pointer;
   accent-color: var(--color-primary);
+  border-radius: 2px;
+
+  &:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 1px;
+  }
 }
 
 // Voucher info styling
@@ -188,6 +199,43 @@
   background-color: #f0f5ff !important;
   color: #2f54eb !important;
   border-color: #adc6ff !important;
+}
+
+// Status badge customizations
+.statusExport {
+  background-color: #fff7e6 !important;
+  color: #d46b08 !important;
+  border-color: #ffd591 !important;
+  font-weight: 600 !important;
+}
+
+.statusRequest {
+  background-color: #e6f7ff !important;
+  color: #0958d9 !important;
+  border-color: #91d5ff !important;
+  font-weight: 600 !important;
+}
+
+// Shipping status badge customizations
+.shippingInTransfer {
+  background-color: #f6ffed !important;
+  color: #389e0d !important;
+  border-color: #b7eb8f !important;
+  font-weight: 600 !important;
+}
+
+.shippingWaiting {
+  background-color: #fff7e6 !important;
+  color: #d46b08 !important;
+  border-color: #ffd591 !important;
+  font-weight: 600 !important;
+}
+
+.shippingWaitingNotification {
+  background-color: #fff2f0 !important;
+  color: #cf1322 !important;
+  border-color: #ffccc7 !important;
+  font-weight: 600 !important;
 }
 
 // Actions styling
