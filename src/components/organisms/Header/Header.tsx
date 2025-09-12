@@ -35,13 +35,13 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div className={styles.leftSection}>
         <Button
-          variant="outline"
+          variant="primary"
           size="sm"
           onClick={onMenuToggle}
           icon={<Icon name="menu" />}
-          className={styles.menuButton}
+          className={`${styles.menuButton} ${sidebarOpen ? styles.menuButtonOpen : styles.menuButtonClosed}`}
         >
-          Menu
+          {sidebarOpen ? "Thu nhỏ" : "Mở rộng"}
         </Button>
 
         <div className={styles.brandSection}>

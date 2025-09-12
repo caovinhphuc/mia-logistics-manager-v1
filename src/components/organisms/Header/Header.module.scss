@@ -35,22 +35,45 @@
 }
 
 .menuButton {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.2);
 
   &:hover {
-    background-color: rgba(255, 107, 53, 0.1);
-    border-color: var(--color-primary);
+    background-color: #e55a2b;
+    border-color: #e55a2b;
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+    box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
   }
 
   &:active {
     transform: translateY(0);
-    box-shadow: 0 1px 4px rgba(255, 107, 53, 0.2);
+    box-shadow: 0 2px 4px rgba(255, 107, 53, 0.2);
   }
 
-  @include desktop {
-    display: none;
+  // Always show menu button for sidebar toggle
+}
+
+.menuButtonOpen {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover {
+    background-color: #e55a2b;
+    border-color: #e55a2b;
+  }
+}
+
+.menuButtonClosed {
+  background-color: var(--color-gray-600);
+  border-color: var(--color-gray-600);
+
+  &:hover {
+    background-color: var(--color-gray-700);
+    border-color: var(--color-gray-700);
   }
 }
 
