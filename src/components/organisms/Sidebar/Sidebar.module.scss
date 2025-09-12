@@ -1,0 +1,445 @@
+@import "../../../styles/variables.scss";
+@import "../../../styles/mixins.scss";
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  background: var(--surface-sidebar-alt);
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-elev-1);
+  transform: translateX(-100%);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &.open {
+    transform: translateX(0);
+  }
+
+  @include desktop {
+    position: relative;
+    transform: translateX(0);
+
+    &.closed {
+      width: 80px;
+
+      .navText,
+      .title,
+      .subtitle,
+      .datetime {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+      }
+
+      .submenu {
+        display: none;
+      }
+
+      .brandSection {
+        padding: var(--space-2);
+      }
+    }
+    &.closed {
+      width: 80px;
+
+      .navText,
+      .title,
+      .subtitle,
+      .datetime {
+        position: absolute !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        clip: rect(0 0 0 0);
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+      }
+
+      .submenu {
+        display: none !important;
+      }
+
+      .brandSection {
+        padding: var(--space-2);
+      }
+    }
+  }
+}
+
+.header {
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 2px solid rgba(255, 107, 53, 0.1);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 53, 0.05) 0%,
+    rgba(255, 107, 53, 0.02) 100%
+  );
+  margin-bottom: var(--space-2);
+}
+
+.brandSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background: var(--surface-item-subtle);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-subtle);
+}
+
+.logoIcon {
+  font-size: 2rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #e55a2b 100%);
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.3));
+}
+
+.brandInfo {
+  flex: 1;
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(255, 107, 53, 0.1);
+  transition:
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
+  margin: 0;
+  line-height: 1;
+  margin-top: 2px;
+  transition:
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.datetime {
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 107, 53, 0.1);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition:
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.time {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+  font-family: "Monaco", "Consolas", monospace;
+}
+
+.date {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  font-weight: 500;
+}
+
+.fullDate {
+  font-size: 11px;
+  color: var(--color-gray-500);
+  text-align: center;
+  text-transform: capitalize;
+  line-height: 1.2;
+  border-top: 1px solid rgba(255, 107, 53, 0.1);
+  padding-top: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+// Navigation styles
+.nav {
+  padding: 0 var(--space-2) var(--space-4);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.navItem {
+  margin-bottom: var(--space-1);
+  // Ensure the very first item gets a top visual separation so active border looks complete
+  &:first-of-type {
+    margin-top: var(--space-2);
+  }
+}
+
+// Removed duplicate early .navLink block (consolidated below)
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius-lg);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  border: 1px solid transparent;
+  background: transparent;
+
+  &:hover {
+    background: var(--surface-item-hover);
+    border-color: var(--border-accent);
+    color: var(--color-primary);
+  }
+
+  &.expanded {
+    background: var(--surface-item-active);
+    border-color: var(--border-accent);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-inset-active);
+  }
+}
+
+.navGroupContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrowIcon {
+  transition: transform 0.3s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+  }
+}
+
+// Consolidated navLink styles
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius-lg);
+  color: var(--color-gray-700);
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  position: relative;
+
+  &:hover {
+    background: var(--surface-item-hover);
+    border-color: var(--border-accent);
+    color: var(--color-primary);
+  }
+
+  &.active {
+    background: var(--surface-item-active);
+    color: var(--color-primary);
+    // Use subtle border for shape but hide left side so only accent bar shows.
+    border-color: var(--border-subtle);
+    border-left-color: transparent;
+    // Remove inset shadow to avoid stacking outline (causing double color visual)
+    box-shadow: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--color-primary) 0%,
+        var(--color-primary-dark) 100%
+      );
+    }
+  }
+}
+
+.navIcon {
+  font-size: 18px;
+  min-width: 18px;
+}
+
+.navText {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition:
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.expandIcon {
+  margin-left: auto;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+  }
+}
+
+// Animated submenu (single definition)
+.submenu {
+  margin-left: var(--space-8);
+  margin-top: var(--space-1);
+  border-left: 1px dashed var(--border-subtle);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    max-height 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s ease;
+  will-change: max-height, opacity, transform;
+}
+
+.submenu.open {
+  max-height: 600px; // should exceed tallest submenu content
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// Sub navigation link refined styles
+.subnavLink {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-gray-600);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-1);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+  position: relative;
+
+  &:hover {
+    background: var(--surface-item-hover);
+    color: var(--color-primary);
+  }
+
+  &.active {
+    background: var(--surface-item-active);
+    color: var(--color-primary);
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--color-primary) 0%,
+        var(--color-primary-dark) 100%
+      );
+      border-radius: 2px;
+    }
+  }
+}
+// Removed stray top-level &.active (invalid outside a selector context)
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+// Accessibility focus states
+.navLink:focus-visible,
+.navGroup:focus-visible,
+.subnavLink:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+// Tooltip for collapsed mode
+.sidebar.closed [data-tooltip] {
+  position: relative;
+}
+
+.sidebar.closed [data-tooltip]:hover::after,
+.sidebar.closed [data-tooltip]:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(12px, -50%);
+  background: var(--color-primary-dark);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  opacity: 0;
+  animation: fadeInTooltip 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes fadeInTooltip {
+  from {
+    opacity: 0;
+    transform: translate(8px, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(12px, -50%) scale(1);
+  }
+}

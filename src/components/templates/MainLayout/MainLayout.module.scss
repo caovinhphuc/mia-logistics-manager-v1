@@ -1,0 +1,26 @@
+// src/components/templates/MainLayout/MainLayout.module.scss
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-gray-50);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-6);
+  margin-top: var(--header-height);
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,207 @@
+@import "../../../styles/variables.scss";
+@import "../../../styles/mixins.scss";
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: linear-gradient(135deg, #ffffff 0%, #fdf7f3 100%);
+  border-bottom: 2px solid var(--color-primary);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  z-index: 999;
+
+  @include desktop {
+    left: var(--sidebar-width);
+  }
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.menuButton {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: rgba(255, 107, 53, 0.1);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(255, 107, 53, 0.2);
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.brandSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.pageTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(255, 107, 53, 0.1);
+}
+
+.datetime {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 107, 53, 0.1);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 107, 53, 0.2);
+
+  .time {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .date {
+    font-size: var(--font-size-xs);
+    color: var(--color-gray-600);
+    line-height: 1;
+    margin-top: 2px;
+    text-transform: capitalize;
+  }
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.quickActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-gray-200);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.iconButton {
+  min-width: auto;
+  padding: var(--space-2) var(--space-3);
+
+  &:hover {
+    background-color: rgba(255, 107, 53, 0.1);
+    border-color: var(--color-primary);
+  }
+}
+
+.logoutButton {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover {
+    background-color: #e55a2b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  }
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 107, 53, 0.05);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(255, 107, 53, 0.1);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 107, 53, 0.1);
+    border-color: rgba(255, 107, 53, 0.2);
+  }
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.userName {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.userRole {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #e55a2b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+// Mobile responsive
+@include mobile {
+  .header {
+    padding: 0 var(--space-4);
+  }
+
+  .brandSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .datetime {
+    padding: var(--space-1) var(--space-2);
+
+    .time {
+      font-size: var(--font-size-sm);
+    }
+
+    .date {
+      font-size: 10px;
+    }
+  }
+}
