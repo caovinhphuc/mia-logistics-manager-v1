@@ -234,6 +234,7 @@ const VoucherCKPage: React.FC = () => {
       align: "center",
       sortable: true,
       sorter: (a, b) => a.time.localeCompare(b.time),
+      render: (value) => <span style={{ whiteSpace: "nowrap" }}>{value}</span>,
     },
     {
       key: "sourceWarehouse",
@@ -443,7 +444,7 @@ const VoucherCKPage: React.FC = () => {
           columns={columns}
           dataSource={currentData}
           rowKey="id"
-          size="middle"
+          size="small"
           bordered
           hoverable
           striped
