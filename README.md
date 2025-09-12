@@ -134,6 +134,7 @@ mia-vn/
 │   │   │   ├── Button/    # Button component
 │   │   │   ├── Icon/      # Icon component
 │   │   │   ├── Dropdown/  # Dropdown menu component
+│   │   │   ├── Badge/     # Badge/Pill component
 │   │   │   └── LoadingSpinner/ # Loading component
 │   │   ├── molecules/     # Composite components
 │   │   │   └── Table/     # Data table with sorting & pagination
@@ -310,10 +311,20 @@ Dự án đã được cấu hình PWA với:
 - **Menu actions**: Dropdown 3 chấm cho các thao tác
 - **Icon support**: Hiển thị icon cho mỗi action
 - **Danger actions**: Highlight actions nguy hiểm (xóa)
+- **Active state**: Highlight action đang được chọn
 - **Placement options**: 4 vị trí dropdown (top/bottom, left/right)
 - **Click outside**: Tự động đóng khi click bên ngoài
 - **Keyboard navigation**: Hỗ trợ phím tắt
 - **Responsive**: Hoạt động tốt trên mobile
+- **Rich actions**: Báo kiện, In soạn hàng, In phiếu, Xuất phiếu, Sửa, Xóa
+
+### Badge Component
+
+- **Pill design**: Badge dạng viên thuốc cho trạng thái
+- **Color variants**: Success, warning, error, info, primary
+- **Size options**: Small, medium, large
+- **Status display**: Hiển thị trạng thái và số liệu
+- **Consistent styling**: Đồng nhất với design system
 
 ### Date & Time Formatting
 

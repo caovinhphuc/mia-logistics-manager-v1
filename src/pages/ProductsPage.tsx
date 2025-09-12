@@ -3,6 +3,7 @@ import { Table, TableColumn } from "../components/molecules/Table";
 import { Button } from "../components/atoms/Button";
 import { Icon } from "../components/atoms/Icon";
 import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
+import { Badge } from "../components/atoms/Badge";
 import {
   formatDateTimeForTable,
   getRelativeTime,
@@ -203,11 +204,9 @@ const ProductsPage: React.FC = () => {
       sortable: true,
       sorter: (a, b) => a.stock - b.stock,
       render: (value) => (
-        <span
-          className={`${styles.stock} ${value === 0 ? styles.outOfStock : ""}`}
-        >
+        <Badge variant={value === 0 ? "error" : "success"} size="sm">
           {value}
-        </span>
+        </Badge>
       ),
     },
     {
@@ -217,19 +216,16 @@ const ProductsPage: React.FC = () => {
       align: "center",
       render: (value) => {
         const statusConfig = {
-          active: { label: "Hoạt động", className: styles.statusActive },
-          inactive: { label: "Tạm dừng", className: styles.statusInactive },
-          out_of_stock: {
-            label: "Hết hàng",
-            className: styles.statusOutOfStock,
-          },
+          active: { label: "Hoạt động", variant: "success" as const },
+          inactive: { label: "Tạm dừng", variant: "warning" as const },
+          out_of_stock: { label: "Hết hàng", variant: "error" as const },
         };
 
         const config = statusConfig[value as keyof typeof statusConfig];
         return (
-          <span className={`${styles.status} ${config.className}`}>
+          <Badge variant={config.variant} size="sm">
             {config.label}
-          </span>
+          </Badge>
         );
       },
     },
@@ -271,10 +267,29 @@ const ProductsPage: React.FC = () => {
       render: (_, record) => {
         const actionItems: DropdownItem[] = [
           {
-            key: "view",
-            label: "Xem",
-            icon: "view",
-            onClick: () => console.log("View", record.id),
+            key: "notify",
+            label: "Báo kiện",
+            icon: "sound",
+            onClick: () => console.log("Notify", record.id),
+          },
+          {
+            key: "print_packing",
+            label: "In soạn hàng",
+            icon: "printer",
+            onClick: () => console.log("Print Packing", record.id),
+          },
+          {
+            key: "print_voucher",
+            label: "In phiếu",
+            icon: "printer",
+            onClick: () => console.log("Print Voucher", record.id),
+            active: true,
+          },
+          {
+            key: "export_voucher",
+            label: "Xuất phiếu",
+            icon: "file_text",
+            onClick: () => console.log("Export Voucher", record.id),
           },
           {
             key: "edit",
@@ -331,7 +346,7 @@ const ProductsPage: React.FC = () => {
           columns={columns}
           dataSource={mockProducts}
           rowKey="id"
-          size="middle"
+          size="small"
           bordered
           hoverable
           striped

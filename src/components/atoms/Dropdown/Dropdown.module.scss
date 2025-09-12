@@ -110,6 +110,17 @@
     color: var(--color-gray-400);
     cursor: not-allowed;
   }
+
+  &.menuItemActive {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 600;
+
+    &:hover:not(.menuItemDisabled) {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+  }
 }
 
 @keyframes fadeIn {

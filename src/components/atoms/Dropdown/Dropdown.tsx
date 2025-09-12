@@ -5,10 +5,19 @@ import styles from "./Dropdown.module.scss";
 export interface DropdownItem {
   key: string;
   label: string;
-  icon?: "view" | "edit" | "delete" | "more_vertical";
+  icon?:
+    | "view"
+    | "edit"
+    | "delete"
+    | "more_vertical"
+    | "printer"
+    | "sound"
+    | "file_text"
+    | "download";
   onClick: () => void;
   danger?: boolean;
   disabled?: boolean;
+  active?: boolean;
 }
 
 export interface DropdownProps {
@@ -70,7 +79,9 @@ export const Dropdown: React.FC<DropdownProps> = ({
               key={item.key}
               className={`${styles.menuItem} ${
                 item.danger ? styles.menuItemDanger : ""
-              } ${item.disabled ? styles.menuItemDisabled : ""}`}
+              } ${item.disabled ? styles.menuItemDisabled : ""} ${
+                item.active ? styles.menuItemActive : ""
+              }`}
               onClick={() => handleItemClick(item)}
               disabled={item.disabled}
             >

@@ -19,15 +19,18 @@ import {
   MenuOutlined,
   MoreOutlined,
   PlusOutlined,
+  PrinterOutlined,
   RightOutlined,
   SearchOutlined,
   SettingOutlined,
   ShoppingCartOutlined,
+  SoundOutlined,
   SyncOutlined,
   TeamOutlined,
   UpOutlined,
   UserOutlined,
   WalletOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import React from "react";
 
@@ -61,6 +64,9 @@ const iconMap = {
   lock: LockOutlined,
   mail: MailOutlined,
   team: TeamOutlined,
+  printer: PrinterOutlined,
+  sound: SoundOutlined,
+  file_text: FileTextOutlined,
 };
 
 interface IconProps {
