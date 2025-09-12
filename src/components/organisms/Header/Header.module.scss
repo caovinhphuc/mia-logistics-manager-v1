@@ -32,7 +32,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-6);
-  flex: 1; // Take up available space
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+
+  @include tablet {
+    gap: var(--space-4);
+  }
+
+  @include mobile {
+    gap: var(--space-2);
+  }
 }
 
 // Menu button removed - now using logo click in sidebar
@@ -80,6 +90,16 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  flex-shrink: 0;
+  min-width: 0;
+
+  @include tablet {
+    gap: var(--space-3);
+  }
+
+  @include mobile {
+    gap: var(--space-2);
+  }
 }
 
 .quickActions {

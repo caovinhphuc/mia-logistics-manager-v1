@@ -26,6 +26,7 @@
   @include desktop {
     position: relative;
     transform: translateX(0);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &.closed {
       width: 80px;
@@ -37,38 +38,27 @@
         opacity: 0;
         width: 0;
         overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
       .submenu {
         display: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
       .brandSection {
         padding: var(--space-2);
-      }
-    }
-    &.closed {
-      width: 80px;
-
-      .navText,
-      .title,
-      .subtitle,
-      .datetime {
-        position: absolute !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        clip: rect(0 0 0 0);
-        width: 1px !important;
-        height: 1px !important;
-        overflow: hidden !important;
+        transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
-      .submenu {
-        display: none !important;
+      .logoContainer {
+        justify-content: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
-      .brandSection {
-        padding: var(--space-2);
+      .logoIcon {
+        margin: 0 auto;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
     }
   }
