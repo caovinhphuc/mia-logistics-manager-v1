@@ -362,7 +362,7 @@ Dự án đã được cấu hình PWA với:
 - **Date & time formatting**: Định dạng ngày tháng và thời gian kiểu Việt Nam
 - **StatCard component**: 4 loại card thống kê với màu sắc khác nhau
 - **Button sizes**: 5 kích thước từ xs (24px) đến xl (56px)
-- **Action buttons**: Xuất Excel, In soạn hàng, In phiếu, Import, Tạo phiếu
+- **Action buttons**: Export, In soạn hàng, In phiếu, Import, Tạo phiếu
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
@@ -442,7 +442,7 @@ Button component hỗ trợ 5 kích thước khác nhau:
 
 VoucherCKPage có 5 action buttons trong header:
 
-- **Xuất Excel**: Export data ra file Excel
+- **Export**: Export data ra file Excel
   - Icon: download, Variant: outline, Size: sm
   - Chức năng: Xuất dữ liệu bảng ra file Excel
 
@@ -463,6 +463,7 @@ VoucherCKPage có 5 action buttons trong header:
   - Chức năng: Tạo phiếu chuyển kho mới
 
 **Features:**
+
 - **Responsive layout**: Flex-wrap cho mobile
 - **Consistent styling**: Tất cả buttons size sm
 - **Icon support**: Mỗi button có icon phù hợp

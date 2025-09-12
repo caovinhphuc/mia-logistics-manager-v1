@@ -554,7 +554,7 @@ const VoucherCKPage: React.FC = () => {
 
         <div className={styles.actions}>
           <Button variant="outline" size="sm" icon={<Icon name="download" />}>
-            Xuất Excel
+            Export
           </Button>
           <Button variant="outline" size="sm" icon={<Icon name="printer" />}>
             In soạn hàng
