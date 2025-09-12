@@ -22,6 +22,8 @@ export interface TableProps<T = any> {
     pageSize: number;
     total: number;
     onChange: (page: number, pageSize: number) => void;
+    showSizeChanger?: boolean;
+    pageSizeOptions?: number[];
   };
   rowKey?: string | ((record: T) => string);
   onRow?: (
@@ -326,31 +328,61 @@ export const Table = <T extends Record<string, any>>({
           </div>
 
           <div className={styles.paginationControls}>
-            <button
-              className={styles.paginationButton}
-              disabled={pagination.current <= 1}
-              onClick={() =>
-                pagination.onChange(pagination.current - 1, pagination.pageSize)
-              }
-            >
-              <Icon name="arrow_left" size={16} />
-            </button>
+            {/* Page Size Selector */}
+            {pagination.showSizeChanger && (
+              <div className={styles.pageSizeSelector}>
+                <span>Số hàng mỗi trang:</span>
+                <select
+                  value={pagination.pageSize}
+                  onChange={(e) =>
+                    pagination.onChange(1, parseInt(e.target.value))
+                  }
+                  className={styles.pageSizeSelect}
+                >
+                  {(pagination.pageSizeOptions || [10, 20, 50, 100]).map(
+                    (size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    )
+                  )}
+                </select>
+              </div>
+            )}
 
-            <span className={styles.paginationPage}>
-              Trang {pagination.current}
-            </span>
+            <div className={styles.paginationButtons}>
+              <button
+                className={styles.paginationButton}
+                disabled={pagination.current <= 1}
+                onClick={() =>
+                  pagination.onChange(
+                    pagination.current - 1,
+                    pagination.pageSize
+                  )
+                }
+              >
+                <Icon name="arrow_left" size={16} />
+              </button>
 
-            <button
-              className={styles.paginationButton}
-              disabled={
-                pagination.current * pagination.pageSize >= pagination.total
-              }
-              onClick={() =>
-                pagination.onChange(pagination.current + 1, pagination.pageSize)
-              }
-            >
-              <Icon name="arrow_right" size={16} />
-            </button>
+              <span className={styles.paginationPage}>
+                Trang {pagination.current}
+              </span>
+
+              <button
+                className={styles.paginationButton}
+                disabled={
+                  pagination.current * pagination.pageSize >= pagination.total
+                }
+                onClick={() =>
+                  pagination.onChange(
+                    pagination.current + 1,
+                    pagination.pageSize
+                  )
+                }
+              >
+                <Icon name="arrow_right" size={16} />
+              </button>
+            </div>
           </div>
         </div>
       )}

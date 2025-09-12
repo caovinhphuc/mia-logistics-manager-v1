@@ -191,7 +191,7 @@ const mockTransferVouchers: TransferVoucher[] = [
 
 const VoucherCKPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(10);
 
   const columns: TableColumn<TransferVoucher>[] = [
     {
@@ -408,6 +408,7 @@ const VoucherCKPage: React.FC = () => {
 
   const handlePageChange = (page: number, size: number) => {
     setCurrentPage(page);
+    setPageSize(size);
   };
 
   const handleRowClick = (record: TransferVoucher) => {
@@ -454,6 +455,8 @@ const VoucherCKPage: React.FC = () => {
             pageSize: pageSize,
             total: mockTransferVouchers.length,
             onChange: handlePageChange,
+            showSizeChanger: true,
+            pageSizeOptions: [10, 20, 50, 100],
           }}
         />
       </div>

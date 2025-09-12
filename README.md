@@ -337,6 +337,9 @@ Dự án đã được cấu hình PWA với:
 - **Status tracking**: Trạng thái chuyển kho và vận chuyển
 - **Action menu**: 6 thao tác mỗi hàng (báo kiện, in, xuất, sửa, xóa)
 - **Pagination**: 10 items mỗi trang, tổng 34 items
+- **Page size selector**: Tùy chỉnh số dòng hiển thị (10, 20, 50, 100)
+- **Scroll functionality**: Cuộn trái/phải với nút điều khiển
+- **Enhanced typography**: Font family, weight, size, line-height chuẩn
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 

@@ -150,7 +150,10 @@
 .table {
   width: 100%;
   border-collapse: collapse;
+  font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--color-gray-900);
 
   // Size variants
@@ -216,11 +219,15 @@
 }
 
 .tableHeader {
+  font-family: var(--font-family-base);
   font-weight: 600;
-  color: var(--color-gray-700);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--color-gray-800);
   text-align: left;
   position: relative;
   user-select: none;
+  background-color: var(--color-gray-50);
 
   &.sortable {
     cursor: pointer;
@@ -257,6 +264,11 @@
 }
 
 .tableCell {
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-gray-700);
   vertical-align: middle;
   word-break: break-word;
 }
@@ -324,6 +336,52 @@
 }
 
 .paginationControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  @include mobile {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+.pageSizeSelector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+
+  span {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.pageSizeSelect {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-base);
+  background: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-light);
+  }
+}
+
+.paginationButtons {
   display: flex;
   align-items: center;
   gap: var(--space-2);
