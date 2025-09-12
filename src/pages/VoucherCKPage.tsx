@@ -556,6 +556,15 @@ const VoucherCKPage: React.FC = () => {
           <Button variant="outline" size="sm" icon={<Icon name="download" />}>
             Xuất Excel
           </Button>
+          <Button variant="outline" size="sm" icon={<Icon name="printer" />}>
+            In soạn hàng
+          </Button>
+          <Button variant="outline" size="sm" icon={<Icon name="printer" />}>
+            In phiếu
+          </Button>
+          <Button variant="outline" size="sm" icon={<Icon name="import" />}>
+            Import
+          </Button>
           <Button variant="primary" size="sm" icon={<Icon name="add" />}>
             Tạo phiếu chuyển kho
           </Button>

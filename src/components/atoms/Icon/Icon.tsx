@@ -34,6 +34,7 @@ import {
   FileTextOutlined,
   CarOutlined,
   CheckOutlined,
+  ImportOutlined,
 } from "@ant-design/icons";
 import React from "react";
 
@@ -74,6 +75,7 @@ const iconMap = {
   truck: CarOutlined,
   check: CheckOutlined,
   more: MoreOutlined,
+  import: ImportOutlined,
 };
 
 interface IconProps {

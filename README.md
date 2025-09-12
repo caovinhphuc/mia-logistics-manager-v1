@@ -362,6 +362,7 @@ Dự án đã được cấu hình PWA với:
 - **Date & time formatting**: Định dạng ngày tháng và thời gian kiểu Việt Nam
 - **StatCard component**: 4 loại card thống kê với màu sắc khác nhau
 - **Button sizes**: 5 kích thước từ xs (24px) đến xl (56px)
+- **Action buttons**: Xuất Excel, In soạn hàng, In phiếu, Import, Tạo phiếu
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
@@ -430,11 +431,43 @@ Button component hỗ trợ 5 kích thước khác nhau:
   - Phù hợp cho: Hero buttons, prominent actions
 
 **Features:**
+
 - **Responsive icons**: Icon size tự động theo button size
 - **Consistent spacing**: Gap và padding theo 8-point grid
 - **Loading states**: Spinner size tương ứng với button size
 - **All variants**: Primary, secondary, outline, danger
 - **Demo page**: `/button-demo` để xem tất cả sizes
+
+### Action Buttons
+
+VoucherCKPage có 5 action buttons trong header:
+
+- **Xuất Excel**: Export data ra file Excel
+  - Icon: download, Variant: outline, Size: sm
+  - Chức năng: Xuất dữ liệu bảng ra file Excel
+
+- **In soạn hàng**: In danh sách soạn hàng
+  - Icon: printer, Variant: outline, Size: sm
+  - Chức năng: In danh sách sản phẩm cần soạn hàng
+
+- **In phiếu**: In phiếu chuyển kho
+  - Icon: printer, Variant: outline, Size: sm
+  - Chức năng: In phiếu chuyển kho chi tiết
+
+- **Import**: Import dữ liệu từ file
+  - Icon: import, Variant: outline, Size: sm
+  - Chức năng: Import dữ liệu từ file Excel/CSV
+
+- **Tạo phiếu chuyển kho**: Tạo phiếu mới
+  - Icon: add, Variant: primary, Size: sm
+  - Chức năng: Tạo phiếu chuyển kho mới
+
+**Features:**
+- **Responsive layout**: Flex-wrap cho mobile
+- **Consistent styling**: Tất cả buttons size sm
+- **Icon support**: Mỗi button có icon phù hợp
+- **Primary action**: "Tạo phiếu" là primary button
+- **Mobile friendly**: Responsive design cho mobile
 
 ### Navigation Structure
 
