@@ -34,16 +34,6 @@ export const Header: React.FC<HeaderProps> = ({
       className={`${styles.header} ${!sidebarOpen ? styles.headerSidebarClosed : ""}`}
     >
       <div className={styles.leftSection}>
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={onMenuToggle}
-          icon={<Icon name="menu" />}
-          className={`${styles.menuButton} ${sidebarOpen ? styles.menuButtonOpen : styles.menuButtonClosed}`}
-        >
-          {sidebarOpen ? "Thu nhỏ" : "Mở rộng"}
-        </Button>
-
         <div className={styles.brandSection}>
           <h1 className={styles.pageTitle}>🏢 MIA.vn</h1>
         </div>

@@ -158,7 +158,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
       >
         <div className={styles.header}>
           <div className={styles.brandSection}>
-            <div className={styles.logoContainer}>
+            <div
+              className={styles.logoContainer}
+              onClick={onToggle}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onToggle();
+                }
+              }}
+              title={isOpen ? "Thu nhỏ sidebar" : "Mở rộng sidebar"}
+            >
               <span className={styles.logoIcon}>🏢</span>
               <div className={styles.brandInfo}>
                 <h2 className={styles.title}>MIA.vn</h2>
