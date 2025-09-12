@@ -1,0 +1,198 @@
+@import "../styles/variables.scss";
+@import "../styles/mixins.scss";
+
+.voucherCKPage {
+  padding: var(--space-6);
+  background-color: var(--color-gray-50);
+  min-height: 100vh;
+
+  @include mobile {
+    padding: var(--space-4);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+  background: var(--color-white);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  @include mobile {
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+}
+
+.titleSection {
+  h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    color: var(--color-gray-600);
+    margin: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+
+  @include mobile {
+    width: 100%;
+    justify-content: stretch;
+
+    button {
+      flex: 1;
+    }
+  }
+}
+
+.tableSection {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+// Checkbox styling
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+// Voucher info styling
+.voucherInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.voucherIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconText {
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.voucherDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.voucherCode {
+  font-weight: 600;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-sm);
+}
+
+.voucherId {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
+}
+
+// Warehouse info styling
+.warehouseInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.warehouseCode {
+  font-weight: 600;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-sm);
+}
+
+.warehouseName {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
+}
+
+.warehouseLocation {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
+  font-style: italic;
+}
+
+// Badge customizations
+.productBadge {
+  background-color: #e6f7ff !important;
+  color: #1890ff !important;
+  border-color: #91d5ff !important;
+}
+
+.packageBadge {
+  background-color: #f6ffed !important;
+  color: #52c41a !important;
+  border-color: #b7eb8f !important;
+}
+
+.volumeBadge {
+  background-color: #f0f5ff !important;
+  color: #2f54eb !important;
+  border-color: #adc6ff !important;
+}
+
+// Actions styling
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Responsive adjustments
+@include mobile {
+  .voucherInfo {
+    gap: var(--space-2);
+  }
+
+  .voucherIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .iconText {
+    font-size: var(--font-size-xs);
+  }
+
+  .voucherCode {
+    font-size: var(--font-size-xs);
+  }
+
+  .voucherId {
+    font-size: 10px;
+  }
+
+  .warehouseCode {
+    font-size: var(--font-size-xs);
+  }
+
+  .warehouseName,
+  .warehouseLocation {
+    font-size: 10px;
+  }
+}

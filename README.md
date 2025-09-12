@@ -156,7 +156,7 @@ mia-vn/
 │   │   ├── DashboardPage.tsx  # Dashboard
 │   │   ├── ProductsPage.tsx   # Sản phẩm
 │   │   ├── VoucherPOPage.tsx  # Phiếu PO
-│   │   ├── VoucherCKPage.tsx  # Phiếu CK
+│   │   ├── VoucherCKPage.tsx  # Phiếu CK (Chuyển kho)
 │   │   ├── VoucherSOPage.tsx  # Phiếu SO
 │   │   └── VoucherBHPage.tsx  # Phiếu BH
 │   ├── services/          # API services
@@ -328,6 +328,16 @@ Dự án đã được cấu hình PWA với:
 - **Color variants**: Success, warning, error, info, primary
 - **Size options**: Small, medium, large
 - **Status display**: Hiển thị trạng thái và số liệu
+
+### Transfer Voucher Page
+
+- **Complete data table**: Bảng dữ liệu đầy đủ với 10+ cột
+- **Voucher codes**: Mã phiếu CK với hiển thị ID
+- **Warehouse info**: Thông tin kho nguồn và kho đích
+- **Status tracking**: Trạng thái chuyển kho và vận chuyển
+- **Action menu**: 6 thao tác mỗi hàng (báo kiện, in, xuất, sửa, xóa)
+- **Pagination**: 10 items mỗi trang, tổng 34 items
+- **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
 ### Date & Time Formatting
@@ -344,9 +354,9 @@ Dự án đã được cấu hình PWA với:
 - **Đơn hàng**: Quản lý đơn hàng, nhập, trả hàng, vận đơn
 - **Sản phẩm**: Danh sách, tồn kho, nhập hàng, chuyển kho, nhà cung cấp
 - **Khách hàng**: Quản lý thông tin khách hàng
-- **Phiếu hệ thống**: 
+- **Phiếu hệ thống**:
   - **Phiếu PO**: Purchase Order (Đơn đặt hàng)
-  - **Phiếu CK**: Chuyển kho
+  - **Phiếu CK**: Chuyển kho (với bảng dữ liệu đầy đủ)
   - **Phiếu SO**: Sales Order (Đơn bán hàng)
   - **Phiếu BH**: Bảo hành
 - **Báo cáo**: Thống kê và báo cáo

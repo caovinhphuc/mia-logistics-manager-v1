@@ -1,9 +1,463 @@
-import React from "react";
-import { PlaceholderPage } from "../components/atoms/PlaceholderPage";
+import React, { useState } from "react";
+import { Table, TableColumn } from "../components/molecules/Table";
+import { Button } from "../components/atoms/Button";
+import { Icon } from "../components/atoms/Icon";
+import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
+import { Badge } from "../components/atoms/Badge";
+import styles from "./VoucherCKPage.module.scss";
+
+interface TransferVoucher {
+  id: string;
+  voucherCode: string;
+  hasSuitcase: boolean;
+  time: string;
+  sourceWarehouse: string;
+  sourceWarehouseName: string;
+  destinationWarehouse: string;
+  destinationWarehouseName: string;
+  destinationLocation: string;
+  products: number;
+  packages: number;
+  volume: number;
+  status: "export_transfer" | "request_transfer";
+  shippingStatus:
+    | "in_transfer"
+    | "waiting_transfer"
+    | "waiting_package_notification";
+}
+
+const mockTransferVouchers: TransferVoucher[] = [
+  {
+    id: "1938882",
+    voucherCode: "CK11092025:0193584",
+    hasSuitcase: true,
+    time: "01/01/45911",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA33",
+    destinationWarehouseName: "MIA Đồng Nai",
+    destinationLocation: "Vòng xoay Tam Hiệp",
+    products: 21,
+    packages: 7,
+    volume: 0.57,
+    status: "export_transfer",
+    shippingStatus: "in_transfer",
+  },
+  {
+    id: "1938376",
+    voucherCode: "CK10092025:0193558",
+    hasSuitcase: true,
+    time: "01/01/45911",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA16",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Lũy Bán Bích",
+    products: 49,
+    packages: 5,
+    volume: 0.41,
+    status: "export_transfer",
+    shippingStatus: "in_transfer",
+  },
+  {
+    id: "1938375",
+    voucherCode: "CK10092025:0193557",
+    hasSuitcase: true,
+    time: "01/01/45911",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA1",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Cống Quỳnh",
+    products: 20,
+    packages: 3,
+    volume: 0.47,
+    status: "export_transfer",
+    shippingStatus: "in_transfer",
+  },
+  {
+    id: "1938374",
+    voucherCode: "CK10092025:0193556",
+    hasSuitcase: true,
+    time: "10/09/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA11",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Quang Trung",
+    products: 10,
+    packages: 4,
+    volume: 0.14,
+    status: "export_transfer",
+    shippingStatus: "in_transfer",
+  },
+  {
+    id: "1938373",
+    voucherCode: "CK10092025:0193555",
+    hasSuitcase: true,
+    time: "10/09/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA12",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Nguyễn Văn Cừ",
+    products: 12,
+    packages: 2,
+    volume: 0.31,
+    status: "export_transfer",
+    shippingStatus: "waiting_transfer",
+  },
+  {
+    id: "1938372",
+    voucherCode: "CK10092025:0193554",
+    hasSuitcase: true,
+    time: "10/09/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA13",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Lê Văn Việt",
+    products: 16,
+    packages: 1,
+    volume: 0.25,
+    status: "export_transfer",
+    shippingStatus: "in_transfer",
+  },
+  {
+    id: "1938371",
+    voucherCode: "CK09092025:0193553",
+    hasSuitcase: true,
+    time: "03/09/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA14",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Tân Bình",
+    products: 8,
+    packages: 0,
+    volume: 0.0,
+    status: "request_transfer",
+    shippingStatus: "waiting_package_notification",
+  },
+  {
+    id: "1938370",
+    voucherCode: "CK09092025:0193552",
+    hasSuitcase: true,
+    time: "02/09/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA15",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Gò Vấp",
+    products: 15,
+    packages: 0,
+    volume: 0.0,
+    status: "request_transfer",
+    shippingStatus: "waiting_package_notification",
+  },
+  {
+    id: "1938369",
+    voucherCode: "CK09092025:0193551",
+    hasSuitcase: true,
+    time: "19/08/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA17",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Bình Thạnh",
+    products: 2,
+    packages: 0,
+    volume: 0.0,
+    status: "request_transfer",
+    shippingStatus: "waiting_package_notification",
+  },
+  {
+    id: "1938368",
+    voucherCode: "CK09092025:0193550",
+    hasSuitcase: true,
+    time: "19/08/2025",
+    sourceWarehouse: "KTT/1",
+    sourceWarehouseName: "Kho Trung Tâm",
+    destinationWarehouse: "MIA18",
+    destinationWarehouseName: "MIA HCM",
+    destinationLocation: "Thủ Đức",
+    products: 118,
+    packages: 0,
+    volume: 0.0,
+    status: "request_transfer",
+    shippingStatus: "waiting_package_notification",
+  },
+];
 
 const VoucherCKPage: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(10);
+
+  const columns: TableColumn<TransferVoucher>[] = [
+    {
+      key: "checkbox",
+      title: "",
+      align: "center",
+      render: () => <input type="checkbox" className={styles.checkbox} />,
+    },
+    {
+      key: "voucherCode",
+      title: "MÃ PHIẾU",
+      dataIndex: "voucherCode",
+      render: (_, record) => (
+        <div className={styles.voucherInfo}>
+          <div className={styles.voucherIcon}>
+            <span className={styles.iconText}>C</span>
+          </div>
+          <div className={styles.voucherDetails}>
+            <div className={styles.voucherCode}>{record.voucherCode}</div>
+            <div className={styles.voucherId}>ID: {record.id}</div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "hasSuitcase",
+      title: "CÓ VALI",
+      dataIndex: "hasSuitcase",
+      align: "center",
+      render: (value) => (
+        <Badge variant="success" size="sm">
+          Có vali
+        </Badge>
+      ),
+    },
+    {
+      key: "time",
+      title: "THỜI GIAN",
+      dataIndex: "time",
+      align: "center",
+      sortable: true,
+      sorter: (a, b) => a.time.localeCompare(b.time),
+    },
+    {
+      key: "sourceWarehouse",
+      title: "KHO NGUỒN",
+      dataIndex: "sourceWarehouse",
+      render: (_, record) => (
+        <div className={styles.warehouseInfo}>
+          <div className={styles.warehouseCode}>{record.sourceWarehouse}</div>
+          <div className={styles.warehouseName}>
+            {record.sourceWarehouseName}
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "destinationWarehouse",
+      title: "KHO ĐÍCH",
+      dataIndex: "destinationWarehouse",
+      render: (_, record) => (
+        <div className={styles.warehouseInfo}>
+          <div className={styles.warehouseCode}>
+            {record.destinationWarehouse}/{record.destinationWarehouseName}
+          </div>
+          <div className={styles.warehouseLocation}>
+            ({record.destinationLocation})
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "products",
+      title: "SẢN PHẨM",
+      dataIndex: "products",
+      align: "center",
+      sortable: true,
+      sorter: (a, b) => a.products - b.products,
+      render: (value) => (
+        <Badge variant="info" size="sm" className={styles.productBadge}>
+          {value}
+        </Badge>
+      ),
+    },
+    {
+      key: "packages",
+      title: "KIỆN",
+      dataIndex: "packages",
+      align: "center",
+      sortable: true,
+      sorter: (a, b) => a.packages - b.packages,
+      render: (value) => (
+        <Badge variant="info" size="sm" className={styles.packageBadge}>
+          {value}
+        </Badge>
+      ),
+    },
+    {
+      key: "volume",
+      title: "KHỐI (M³)",
+      dataIndex: "volume",
+      align: "center",
+      sortable: true,
+      sorter: (a, b) => a.volume - b.volume,
+      render: (value) => (
+        <Badge variant="info" size="sm" className={styles.volumeBadge}>
+          {value.toFixed(2).replace(".", ",")}
+        </Badge>
+      ),
+    },
+    {
+      key: "status",
+      title: "TRẠNG THÁI",
+      dataIndex: "status",
+      align: "center",
+      render: (value) => {
+        const statusConfig = {
+          export_transfer: {
+            label: "Xuất chuyển kho",
+            variant: "warning" as const,
+          },
+          request_transfer: {
+            label: "Đề nghị chuyển kho",
+            variant: "warning" as const,
+          },
+        };
+        const config = statusConfig[value as keyof typeof statusConfig];
+        return (
+          <Badge variant={config.variant} size="sm">
+            {config.label}
+          </Badge>
+        );
+      },
+    },
+    {
+      key: "shippingStatus",
+      title: "TT VẬN CHUYỂN",
+      dataIndex: "shippingStatus",
+      align: "center",
+      render: (value) => {
+        const statusConfig = {
+          in_transfer: { label: "Đang chuyển giao", variant: "info" as const },
+          waiting_transfer: {
+            label: "Chờ chuyển giao",
+            variant: "info" as const,
+          },
+          waiting_package_notification: {
+            label: "Chờ báo kiện",
+            variant: "warning" as const,
+          },
+        };
+        const config = statusConfig[value as keyof typeof statusConfig];
+        return (
+          <Badge variant={config.variant} size="sm">
+            {config.label}
+          </Badge>
+        );
+      },
+    },
+    {
+      key: "actions",
+      title: "Thao tác",
+      align: "center",
+      render: (_, record) => {
+        const actionItems: DropdownItem[] = [
+          {
+            key: "notify",
+            label: "Báo kiện",
+            icon: "sound",
+            onClick: () => console.log("Notify", record.id),
+          },
+          {
+            key: "print_packing",
+            label: "In soạn hàng",
+            icon: "printer",
+            onClick: () => console.log("Print Packing", record.id),
+          },
+          {
+            key: "print_voucher",
+            label: "In phiếu",
+            icon: "printer",
+            onClick: () => console.log("Print Voucher", record.id),
+            active: true,
+          },
+          {
+            key: "export_voucher",
+            label: "Xuất phiếu",
+            icon: "file_text",
+            onClick: () => console.log("Export Voucher", record.id),
+          },
+          {
+            key: "edit",
+            label: "Sửa",
+            icon: "edit",
+            onClick: () => console.log("Edit", record.id),
+          },
+          {
+            key: "delete",
+            label: "Xóa",
+            icon: "delete",
+            onClick: () => console.log("Delete", record.id),
+            danger: true,
+          },
+        ];
+
+        return (
+          <div className={styles.actions}>
+            <Dropdown items={actionItems} placement="bottom-right" />
+          </div>
+        );
+      },
+    },
+  ];
+
+  const handlePageChange = (page: number, size: number) => {
+    setCurrentPage(page);
+  };
+
+  const handleRowClick = (record: TransferVoucher) => {
+    console.log("Row clicked:", record);
+  };
+
+  const currentData = mockTransferVouchers.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
   return (
-    <PlaceholderPage title="Phiếu CK" description="Quản lý phiếu Chuyển kho" />
+    <div className={styles.voucherCKPage}>
+      <div className={styles.header}>
+        <div className={styles.titleSection}>
+          <h1>Phiếu Chuyển kho</h1>
+          <p>Quản lý phiếu chuyển kho giữa các kho</p>
+        </div>
+
+        <div className={styles.actions}>
+          <Button variant="outline" icon={<Icon name="download" />}>
+            Xuất Excel
+          </Button>
+          <Button variant="primary" icon={<Icon name="add" />}>
+            Tạo phiếu chuyển kho
+          </Button>
+        </div>
+      </div>
+
+      <div className={styles.tableSection}>
+        <Table
+          columns={columns}
+          dataSource={currentData}
+          rowKey="id"
+          size="small"
+          bordered
+          hoverable
+          striped
+          onRow={(record) => ({
+            onClick: () => handleRowClick(record),
+          })}
+          pagination={{
+            current: currentPage,
+            pageSize: pageSize,
+            total: mockTransferVouchers.length,
+            onChange: handlePageChange,
+          }}
+        />
+      </div>
+    </div>
   );
 };
 
