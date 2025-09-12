@@ -360,6 +360,7 @@ Dự án đã được cấu hình PWA với:
 - **Select all functionality**: Chọn/bỏ chọn tất cả với checkbox header
 - **Status colors**: Màu sắc đa dạng cho trạng thái và TT vận chuyển
 - **Date & time formatting**: Định dạng ngày tháng và thời gian kiểu Việt Nam
+- **StatCard component**: 4 loại card thống kê với màu sắc khác nhau
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
@@ -373,6 +374,29 @@ Dự án đã được cấu hình PWA với:
 - **Date utilities**: `formatDate()`, `formatTime()`, `getRelativeTime()`
 - **Smart detection**: `isToday()`, `isYesterday()` functions
 - **Table display**: Smart date/time display với "Hôm nay", "Hôm qua"
+
+### StatCard Component
+
+Component hiển thị thống kê với 4 loại card khác nhau:
+
+- **Chờ báo kiện**: Card cam với icon "more"
+  - Hiển thị số lượng phiếu chờ báo kiện
+  - Chi tiết: Có vali/Không vali, SP có vali/SP không vali
+- **Chờ chuyển giao**: Card xanh lá với icon "clock"
+  - Hiển thị số lượng phiếu chờ chuyển giao
+  - Chi tiết: Điểm giao, Kiện, Khối (m³)
+- **Đang chuyển giao**: Card xanh dương với icon "truck"
+  - Hiển thị số lượng phiếu đang chuyển giao
+- **Đã chuyển giao**: Card tím với icon "check"
+  - Hiển thị số lượng phiếu đã chuyển giao
+
+**Features:**
+- **Color variants**: Orange, green, blue, purple
+- **Icon support**: Clock, truck, check, more icons
+- **Details display**: 2 dòng chi tiết cho mỗi card
+- **Responsive grid**: Auto-fit layout với minmax(250px, 1fr)
+- **Hover effects**: Transform và shadow effects
+- **Statistics calculation**: Tự động tính toán từ mock data
 
 ### Navigation Structure
 

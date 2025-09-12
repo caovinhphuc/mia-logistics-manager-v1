@@ -4,6 +4,7 @@ import { Button } from "../components/atoms/Button";
 import { Icon } from "../components/atoms/Icon";
 import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
 import { Badge } from "../components/atoms/Badge";
+import { StatCard } from "../components/atoms/StatCard";
 import {
   formatDate,
   formatTime,
@@ -508,6 +509,41 @@ const VoucherCKPage: React.FC = () => {
     console.log("Row clicked:", record);
   };
 
+  // Calculate statistics
+  const stats = {
+    waitingPackageNotification: mockTransferVouchers.filter(
+      (v) => v.shippingStatus === "waiting_package_notification"
+    ).length,
+    waitingTransfer: mockTransferVouchers.filter(
+      (v) => v.shippingStatus === "waiting_transfer"
+    ).length,
+    inTransfer: mockTransferVouchers.filter(
+      (v) => v.shippingStatus === "in_transfer"
+    ).length,
+    transferred: 0, // No data for this status
+  };
+
+  const suitcaseStats = {
+    withSuitcase: mockTransferVouchers.filter((v) => v.hasSuitcase).length,
+    withoutSuitcase: mockTransferVouchers.filter((v) => !v.hasSuitcase).length,
+    productsWithSuitcase: mockTransferVouchers
+      .filter((v) => v.hasSuitcase)
+      .reduce((sum, v) => sum + v.products, 0),
+    productsWithoutSuitcase: mockTransferVouchers
+      .filter((v) => !v.hasSuitcase)
+      .reduce((sum, v) => sum + v.products, 0),
+  };
+
+  const transferStats = {
+    deliveryPoints: stats.waitingTransfer,
+    packages: mockTransferVouchers
+      .filter((v) => v.shippingStatus === "waiting_transfer")
+      .reduce((sum, v) => sum + v.packages, 0),
+    volume: mockTransferVouchers
+      .filter((v) => v.shippingStatus === "waiting_transfer")
+      .reduce((sum, v) => sum + v.volume, 0),
+  };
+
   return (
     <div className={styles.voucherCKPage}>
       <div className={styles.header}>
@@ -524,6 +560,45 @@ const VoucherCKPage: React.FC = () => {
             Tạo phiếu chuyển kho
           </Button>
         </div>
+      </div>
+
+      {/* StatCards Section */}
+      <div className={styles.statCardsSection}>
+        <StatCard
+          title="Chờ báo kiện"
+          count={stats.waitingPackageNotification}
+          icon="more"
+          color="orange"
+          details={[
+            `Có vali: ${suitcaseStats.withSuitcase} | Không vali: ${suitcaseStats.withoutSuitcase}`,
+            `SP có vali: ${suitcaseStats.productsWithSuitcase} | SP không vali: ${suitcaseStats.productsWithoutSuitcase.toLocaleString()}`,
+          ]}
+        />
+
+        <StatCard
+          title="Chờ chuyển giao"
+          count={stats.waitingTransfer}
+          icon="clock"
+          color="green"
+          details={[
+            `Điểm giao: ${transferStats.deliveryPoints} | Kiện: ${transferStats.packages}`,
+            `Khối: ${transferStats.volume.toFixed(2).replace(".", ",")} m³`,
+          ]}
+        />
+
+        <StatCard
+          title="Đang chuyển giao"
+          count={stats.inTransfer}
+          icon="truck"
+          color="blue"
+        />
+
+        <StatCard
+          title="Đã chuyển giao"
+          count={stats.transferred}
+          icon="check"
+          color="purple"
+        />
       </div>
 
       <div className={styles.tableSection}>

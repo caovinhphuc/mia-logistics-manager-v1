@@ -4,6 +4,7 @@ import {
   BellOutlined,
   CheckCircleOutlined,
   CloseOutlined,
+  ClockCircleOutlined,
   DashboardOutlined,
   DeleteOutlined,
   DownloadOutlined,
@@ -31,6 +32,8 @@ import {
   UserOutlined,
   WalletOutlined,
   FileTextOutlined,
+  CarOutlined,
+  CheckOutlined,
 } from "@ant-design/icons";
 import React from "react";
 
@@ -67,6 +70,10 @@ const iconMap = {
   printer: PrinterOutlined,
   sound: SoundOutlined,
   file_text: FileTextOutlined,
+  clock: ClockCircleOutlined,
+  truck: CarOutlined,
+  check: CheckOutlined,
+  more: MoreOutlined,
 };
 
 interface IconProps {
