@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { Icon } from "../../atoms/Icon";
 import styles from "./Table.module.scss";
 
@@ -61,6 +61,51 @@ export const Table = <T extends Record<string, any>>({
     key: string;
     direction: "asc" | "desc";
   } | null>(null);
+
+  const [scrollState, setScrollState] = useState({
+    canScrollLeft: false,
+    canScrollRight: false,
+    canScrollTop: false,
+    canScrollBottom: false,
+  });
+
+  const tableWrapperRef = useRef<HTMLDivElement>(null);
+
+  // Check scroll state
+  const checkScrollState = () => {
+    if (!tableWrapperRef.current) return;
+
+    const {
+      scrollLeft,
+      scrollTop,
+      scrollWidth,
+      scrollHeight,
+      clientWidth,
+      clientHeight,
+    } = tableWrapperRef.current;
+
+    setScrollState({
+      canScrollLeft: scrollLeft > 0,
+      canScrollRight: scrollLeft < scrollWidth - clientWidth,
+      canScrollTop: scrollTop > 0,
+      canScrollBottom: scrollTop < scrollHeight - clientHeight,
+    });
+  };
+
+  // Add scroll event listener
+  useEffect(() => {
+    const wrapper = tableWrapperRef.current;
+    if (!wrapper) return;
+
+    checkScrollState();
+    wrapper.addEventListener("scroll", checkScrollState);
+    window.addEventListener("resize", checkScrollState);
+
+    return () => {
+      wrapper.removeEventListener("scroll", checkScrollState);
+      window.removeEventListener("resize", checkScrollState);
+    };
+  }, [dataSource]);
 
   // Sort data
   const sortedData = useMemo(() => {
@@ -154,7 +199,21 @@ export const Table = <T extends Record<string, any>>({
 
   return (
     <div className={`${styles.tableContainer} ${className}`}>
-      <div className={styles.tableWrapper}>
+      <div className={styles.tableWrapper} ref={tableWrapperRef}>
+        {/* Scroll indicators */}
+        <div
+          className={`${styles.scrollIndicator} ${styles.scrollLeft} ${!scrollState.canScrollLeft ? styles.hidden : ""}`}
+        />
+        <div
+          className={`${styles.scrollIndicator} ${styles.scrollRight} ${!scrollState.canScrollRight ? styles.hidden : ""}`}
+        />
+        <div
+          className={`${styles.scrollIndicator} ${styles.scrollTop} ${!scrollState.canScrollTop ? styles.hidden : ""}`}
+        />
+        <div
+          className={`${styles.scrollIndicator} ${styles.scrollBottom} ${!scrollState.canScrollBottom ? styles.hidden : ""}`}
+        />
+
         <table
           className={`${styles.table} ${styles[`table--${size}`]} ${
             bordered ? styles.tableBordered : ""

@@ -297,6 +297,9 @@ Dự án đã được cấu hình PWA với:
 - **Row actions**: Click, double-click events
 - **Loading states**: Loading và empty states
 - **Vietnamese localization**: Định dạng ngày giờ Việt Nam
+- **Scroll functionality**: Cuộn dọc/ngang với custom scrollbar
+- **Scroll indicators**: Visual cues cho khả năng cuộn
+- **Currency display**: Hiển thị đơn vị tiền tệ trong tiêu đề
 
 ### Date & Time Formatting
 
