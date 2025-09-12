@@ -4,6 +4,12 @@ import { Button } from "../components/atoms/Button";
 import { Icon } from "../components/atoms/Icon";
 import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
 import { Badge } from "../components/atoms/Badge";
+import {
+  formatDate,
+  formatTime,
+  isToday,
+  isYesterday,
+} from "../utils/dateUtils";
 import styles from "./VoucherCKPage.module.scss";
 
 interface TransferVoucher {
@@ -31,7 +37,7 @@ const mockTransferVouchers: TransferVoucher[] = [
     id: "1938882",
     voucherCode: "CK11092025:0193584",
     hasSuitcase: true,
-    time: "01/01/45911",
+    time: "2025-09-10T08:30:00",
     sourceWarehouse: "KTT/1",
     sourceWarehouseName: "Kho Trung Tâm",
     destinationWarehouse: "MIA33",
@@ -47,7 +53,7 @@ const mockTransferVouchers: TransferVoucher[] = [
     id: "1938376",
     voucherCode: "CK10092025:0193558",
     hasSuitcase: true,
-    time: "01/01/45911",
+    time: "2025-09-06T09:10:00",
     sourceWarehouse: "KTT/1",
     sourceWarehouseName: "Kho Trung Tâm",
     destinationWarehouse: "MIA16",
@@ -63,7 +69,7 @@ const mockTransferVouchers: TransferVoucher[] = [
     id: "1938375",
     voucherCode: "CK10092025:0193557",
     hasSuitcase: true,
-    time: "01/01/45911",
+    time: "2025-09-06T09:10:00",
     sourceWarehouse: "KTT/1",
     sourceWarehouseName: "Kho Trung Tâm",
     destinationWarehouse: "MIA1",
@@ -194,10 +200,47 @@ const VoucherCKPage: React.FC = () => {
   const [pageSize, setPageSize] = useState(10);
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
+  // Select all functionality
+  const currentData = mockTransferVouchers.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+  const allCurrentPageIds = currentData.map((item) => item.id);
+  const isAllSelected =
+    allCurrentPageIds.length > 0 &&
+    allCurrentPageIds.every((id) => selectedRows.includes(id));
+  const isIndeterminate =
+    selectedRows.some((id) => allCurrentPageIds.includes(id)) && !isAllSelected;
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      // Add all current page items to selection
+      const newSelectedRows = [
+        ...Array.from(new Set([...selectedRows, ...allCurrentPageIds])),
+      ];
+      setSelectedRows(newSelectedRows);
+    } else {
+      // Remove all current page items from selection
+      setSelectedRows(
+        selectedRows.filter((id) => !allCurrentPageIds.includes(id))
+      );
+    }
+  };
+
   const columns: TableColumn<TransferVoucher>[] = [
     {
       key: "checkbox",
-      title: "",
+      title: (
+        <input
+          type="checkbox"
+          className={styles.checkbox}
+          checked={isAllSelected}
+          ref={(input) => {
+            if (input) input.indeterminate = isIndeterminate;
+          }}
+          onChange={(e) => handleSelectAll(e.target.checked)}
+        />
+      ),
       align: "center",
       render: (_, record) => (
         <input
@@ -248,7 +291,26 @@ const VoucherCKPage: React.FC = () => {
       align: "center",
       sortable: true,
       sorter: (a, b) => a.time.localeCompare(b.time),
-      render: (value) => <span style={{ whiteSpace: "nowrap" }}>{value}</span>,
+      render: (value) => {
+        const dateObj = new Date(value);
+        const isTodayDate = isToday(dateObj);
+        const isYesterdayDate = isYesterday(dateObj);
+
+        return (
+          <div className={styles.timeDisplay}>
+            <div className={styles.dateText}>
+              {isTodayDate
+                ? "Hôm nay"
+                : isYesterdayDate
+                  ? "Hôm qua"
+                  : formatDate(dateObj)}
+            </div>
+            <div className={styles.timeText}>
+              {formatTime(dateObj, { format: "24h" })}
+            </div>
+          </div>
+        );
+      },
     },
     {
       key: "sourceWarehouse",
@@ -445,11 +507,6 @@ const VoucherCKPage: React.FC = () => {
   const handleRowClick = (record: TransferVoucher) => {
     console.log("Row clicked:", record);
   };
-
-  const currentData = mockTransferVouchers.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  );
 
   return (
     <div className={styles.voucherCKPage}>

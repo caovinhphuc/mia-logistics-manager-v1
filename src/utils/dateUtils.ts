@@ -1,157 +1,127 @@
 /**
- * Utility functions for date formatting in Vietnamese locale
+ * Date and Time formatting utilities for Vietnamese locale
  */
 
 export interface DateFormatOptions {
   includeTime?: boolean;
   includeSeconds?: boolean;
   format?: "short" | "medium" | "long" | "full";
+  timeFormat?: "12h" | "24h";
 }
 
 /**
- * Format date to Vietnamese locale
- * @param date - Date object or date string
- * @param options - Formatting options
- * @returns Formatted date string
+ * Format date to Vietnamese format (dd/MM/yyyy)
  */
-export const formatVietnameseDate = (
+export const formatDate = (
   date: Date | string,
   options: DateFormatOptions = {}
 ): string => {
-  const {
-    includeTime = false,
-    includeSeconds = false,
-    format = "short",
-  } = options;
-
   const dateObj = typeof date === "string" ? new Date(date) : date;
 
   if (isNaN(dateObj.getTime())) {
-    return "Ngày không hợp lệ";
+    return "N/A";
   }
 
-  const dateOptions: Intl.DateTimeFormatOptions = {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "Asia/Ho_Chi_Minh",
-  };
+  const {
+    includeTime = false,
+    includeSeconds = false,
+    timeFormat = "24h",
+  } = options;
+
+  // Vietnamese date format: dd/MM/yyyy
+  const day = dateObj.getDate().toString().padStart(2, "0");
+  const month = (dateObj.getMonth() + 1).toString().padStart(2, "0");
+  const year = dateObj.getFullYear();
+
+  let formattedDate = `${day}/${month}/${year}`;
 
   if (includeTime) {
-    dateOptions.hour = "2-digit";
-    dateOptions.minute = "2-digit";
-    dateOptions.hour12 = false;
+    const hours = dateObj.getHours();
+    const minutes = dateObj.getMinutes().toString().padStart(2, "0");
+
+    let timeStr = "";
+    if (timeFormat === "12h") {
+      const ampm = hours >= 12 ? "PM" : "AM";
+      const displayHours = hours % 12 || 12;
+      timeStr = `${displayHours}:${minutes} ${ampm}`;
+    } else {
+      timeStr = `${hours.toString().padStart(2, "0")}:${minutes}`;
+    }
 
     if (includeSeconds) {
-      dateOptions.second = "2-digit";
+      const seconds = dateObj.getSeconds().toString().padStart(2, "0");
+      timeStr += `:${seconds}`;
     }
+
+    formattedDate += ` ${timeStr}`;
   }
 
-  switch (format) {
-    case "medium":
-      dateOptions.month = "short";
-      break;
-    case "long":
-      dateOptions.month = "long";
-      break;
-    case "full":
-      dateOptions.weekday = "long";
-      dateOptions.month = "long";
-      break;
-  }
-
-  return dateObj.toLocaleDateString("vi-VN", dateOptions);
+  return formattedDate;
 };
 
 /**
- * Format time to Vietnamese locale (24-hour format)
- * @param date - Date object or date string
- * @param includeSeconds - Whether to include seconds
- * @returns Formatted time string
+ * Format time only (HH:mm or HH:mm:ss)
  */
-export const formatVietnameseTime = (
+export const formatTime = (
   date: Date | string,
-  includeSeconds = false
+  options: { includeSeconds?: boolean; format?: "12h" | "24h" } = {}
 ): string => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
 
   if (isNaN(dateObj.getTime())) {
-    return "Thời gian không hợp lệ";
+    return "N/A";
   }
 
-  const timeOptions: Intl.DateTimeFormatOptions = {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Asia/Ho_Chi_Minh",
-  };
+  const { includeSeconds = false, format = "24h" } = options;
+
+  const hours = dateObj.getHours();
+  const minutes = dateObj.getMinutes().toString().padStart(2, "0");
+
+  let timeStr = "";
+  if (format === "12h") {
+    const ampm = hours >= 12 ? "PM" : "AM";
+    const displayHours = hours % 12 || 12;
+    timeStr = `${displayHours}:${minutes} ${ampm}`;
+  } else {
+    timeStr = `${hours.toString().padStart(2, "0")}:${minutes}`;
+  }
 
   if (includeSeconds) {
-    timeOptions.second = "2-digit";
+    const seconds = dateObj.getSeconds().toString().padStart(2, "0");
+    timeStr += `:${seconds}`;
   }
 
-  return dateObj.toLocaleTimeString("vi-VN", timeOptions);
+  return timeStr;
 };
 
 /**
- * Format date and time separately for table display
- * @param date - Date object or date string
- * @returns Object with formatted date and time
- */
-export const formatDateTimeForTable = (date: Date | string) => {
-  const dateObj = typeof date === "string" ? new Date(date) : date;
-
-  if (isNaN(dateObj.getTime())) {
-    return {
-      date: "Ngày không hợp lệ",
-      time: "Thời gian không hợp lệ",
-    };
-  }
-
-  return {
-    date: formatVietnameseDate(dateObj, { format: "short" }),
-    time: formatVietnameseTime(dateObj),
-  };
-};
-
-/**
- * Get relative time in Vietnamese (e.g., "2 ngày trước")
- * @param date - Date object or date string
- * @returns Relative time string
+ * Get relative time (e.g., "2 giờ trước", "Hôm qua")
  */
 export const getRelativeTime = (date: Date | string): string => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
   const now = new Date();
   const diffInMs = now.getTime() - dateObj.getTime();
-  const diffInSeconds = Math.floor(diffInMs / 1000);
-  const diffInMinutes = Math.floor(diffInSeconds / 60);
+  const diffInMinutes = Math.floor(diffInMs / (1000 * 60));
   const diffInHours = Math.floor(diffInMinutes / 60);
   const diffInDays = Math.floor(diffInHours / 24);
-  const diffInWeeks = Math.floor(diffInDays / 7);
-  const diffInMonths = Math.floor(diffInDays / 30);
-  const diffInYears = Math.floor(diffInDays / 365);
 
-  if (diffInSeconds < 60) {
+  if (diffInMinutes < 1) {
     return "Vừa xong";
   } else if (diffInMinutes < 60) {
     return `${diffInMinutes} phút trước`;
   } else if (diffInHours < 24) {
     return `${diffInHours} giờ trước`;
+  } else if (diffInDays === 1) {
+    return "Hôm qua";
   } else if (diffInDays < 7) {
     return `${diffInDays} ngày trước`;
-  } else if (diffInWeeks < 4) {
-    return `${diffInWeeks} tuần trước`;
-  } else if (diffInMonths < 12) {
-    return `${diffInMonths} tháng trước`;
   } else {
-    return `${diffInYears} năm trước`;
+    return formatDate(dateObj);
   }
 };
 
 /**
  * Check if date is today
- * @param date - Date object or date string
- * @returns Boolean indicating if date is today
  */
 export const isToday = (date: Date | string): boolean => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
@@ -166,8 +136,6 @@ export const isToday = (date: Date | string): boolean => {
 
 /**
  * Check if date is yesterday
- * @param date - Date object or date string
- * @returns Boolean indicating if date is yesterday
  */
 export const isYesterday = (date: Date | string): boolean => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
@@ -179,4 +147,59 @@ export const isYesterday = (date: Date | string): boolean => {
     dateObj.getMonth() === yesterday.getMonth() &&
     dateObj.getFullYear() === yesterday.getFullYear()
   );
+};
+
+/**
+ * Format date with smart display (Today, Yesterday, or date)
+ */
+export const formatSmartDate = (
+  date: Date | string,
+  options: DateFormatOptions = {}
+): string => {
+  const dateObj = typeof date === "string" ? new Date(date) : date;
+
+  if (isToday(dateObj)) {
+    const timeStr = formatTime(dateObj, {
+      includeSeconds: options.includeSeconds,
+      format: options.timeFormat,
+    });
+    return `Hôm nay ${timeStr}`;
+  } else if (isYesterday(dateObj)) {
+    const timeStr = formatTime(dateObj, {
+      includeSeconds: options.includeSeconds,
+      format: options.timeFormat,
+    });
+    return `Hôm qua ${timeStr}`;
+  } else {
+    return formatDate(dateObj, options);
+  }
+};
+
+/**
+ * Parse date string to Date object with Vietnamese format support
+ */
+export const parseVietnameseDate = (dateStr: string): Date | null => {
+  // Support formats: dd/MM/yyyy, dd/MM/yyyy HH:mm, dd-MM-yyyy, etc.
+  const formats = [
+    /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,
+    /^(\d{1,2})-(\d{1,2})-(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,
+  ];
+
+  for (const format of formats) {
+    const match = dateStr.match(format);
+    if (match) {
+      const [, day, month, year, hours = "0", minutes = "0", seconds = "0"] =
+        match;
+      return new Date(
+        parseInt(year),
+        parseInt(month) - 1,
+        parseInt(day),
+        parseInt(hours),
+        parseInt(minutes),
+        parseInt(seconds)
+      );
+    }
+  }
+
+  return null;
 };

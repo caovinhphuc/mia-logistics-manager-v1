@@ -4,7 +4,7 @@ import styles from "./Table.module.scss";
 
 export interface TableColumn<T = any> {
   key: string;
-  title: string;
+  title: string | React.ReactNode;
   dataIndex?: string;
   width?: number;
   align?: "left" | "center" | "right";

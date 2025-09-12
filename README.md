@@ -357,7 +357,9 @@ Dự án đã được cấu hình PWA với:
 - **Single line layout**: Thời gian và warehouse info chỉ 1-2 dòng
 - **Text overflow**: Ellipsis cho text dài
 - **Checkbox selection**: Tick checkbox cho tất cả các hàng
+- **Select all functionality**: Chọn/bỏ chọn tất cả với checkbox header
 - **Status colors**: Màu sắc đa dạng cho trạng thái và TT vận chuyển
+- **Date & time formatting**: Định dạng ngày tháng và thời gian kiểu Việt Nam
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 
@@ -368,6 +370,9 @@ Dự án đã được cấu hình PWA với:
 - **Timezone support**: Asia/Ho_Chi_Minh
 - **Multiple formats**: Short, medium, long, full
 - **Today/Yesterday detection**: Highlight ngày hôm nay/hôm qua
+- **Date utilities**: `formatDate()`, `formatTime()`, `getRelativeTime()`
+- **Smart detection**: `isToday()`, `isYesterday()` functions
+- **Table display**: Smart date/time display với "Hôm nay", "Hôm qua"
 
 ### Navigation Structure
 

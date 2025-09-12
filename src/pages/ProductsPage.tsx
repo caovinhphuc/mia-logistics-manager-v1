@@ -5,7 +5,8 @@ import { Icon } from "../components/atoms/Icon";
 import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
 import { Badge } from "../components/atoms/Badge";
 import {
-  formatDateTimeForTable,
+  formatDate,
+  formatTime,
   getRelativeTime,
   isToday,
   isYesterday,
@@ -238,7 +239,9 @@ const ProductsPage: React.FC = () => {
       sorter: (a, b) =>
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
       render: (value) => {
-        const { date, time } = formatDateTimeForTable(value);
+        const dateObj = new Date(value);
+        const date = formatDate(dateObj);
+        const time = formatTime(dateObj, { format: "24h" });
         const relativeTime = getRelativeTime(value);
 
         return (
