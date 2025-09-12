@@ -154,7 +154,11 @@ mia-vn/
 │   │   ├── LoginPage.tsx      # Đăng nhập
 │   │   ├── RegisterPage.tsx   # Đăng ký
 │   │   ├── DashboardPage.tsx  # Dashboard
-│   │   └── ...               # Các trang khác
+│   │   ├── ProductsPage.tsx   # Sản phẩm
+│   │   ├── VoucherPOPage.tsx  # Phiếu PO
+│   │   ├── VoucherCKPage.tsx  # Phiếu CK
+│   │   ├── VoucherSOPage.tsx  # Phiếu SO
+│   │   └── VoucherBHPage.tsx  # Phiếu BH
 │   ├── services/          # API services
 │   │   └── authService.ts # Authentication service
 │   ├── store/             # Redux store
@@ -333,6 +337,21 @@ Dự án đã được cấu hình PWA với:
 - **Timezone support**: Asia/Ho_Chi_Minh
 - **Multiple formats**: Short, medium, long, full
 - **Today/Yesterday detection**: Highlight ngày hôm nay/hôm qua
+
+### Navigation Structure
+
+- **Tổng quan**: Dashboard chính
+- **Đơn hàng**: Quản lý đơn hàng, nhập, trả hàng, vận đơn
+- **Sản phẩm**: Danh sách, tồn kho, nhập hàng, chuyển kho, nhà cung cấp
+- **Khách hàng**: Quản lý thông tin khách hàng
+- **Phiếu hệ thống**: 
+  - **Phiếu PO**: Purchase Order (Đơn đặt hàng)
+  - **Phiếu CK**: Chuyển kho
+  - **Phiếu SO**: Sales Order (Đơn bán hàng)
+  - **Phiếu BH**: Bảo hành
+- **Báo cáo**: Thống kê và báo cáo
+- **Số quỹ**: Quản lý tài chính
+- **Cấu hình**: Cài đặt hệ thống
 
 ### Keyboard Shortcuts
 

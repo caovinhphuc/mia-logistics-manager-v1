@@ -9,6 +9,10 @@ import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProductsPage from "./pages/ProductsPage";
+import VoucherPOPage from "./pages/VoucherPOPage";
+import VoucherCKPage from "./pages/VoucherCKPage";
+import VoucherSOPage from "./pages/VoucherSOPage";
+import VoucherBHPage from "./pages/VoucherBHPage";
 
 export const router = createBrowserRouter([
   {
@@ -40,6 +44,22 @@ export const router = createBrowserRouter([
           title: "Khách hàng",
           description: "Quản lý khách hàng",
         }),
+      },
+      {
+        path: "vouchers/po",
+        element: React.createElement(VoucherPOPage),
+      },
+      {
+        path: "vouchers/ck",
+        element: React.createElement(VoucherCKPage),
+      },
+      {
+        path: "vouchers/so",
+        element: React.createElement(VoucherSOPage),
+      },
+      {
+        path: "vouchers/bh",
+        element: React.createElement(VoucherBHPage),
       },
     ],
   },
