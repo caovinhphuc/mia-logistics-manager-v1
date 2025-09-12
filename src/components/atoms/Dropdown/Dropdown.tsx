@@ -13,7 +13,9 @@ export interface DropdownItem {
     | "printer"
     | "sound"
     | "file_text"
-    | "download";
+    | "download"
+    | "import"
+    | "add";
   onClick: () => void;
   danger?: boolean;
   disabled?: boolean;
@@ -82,6 +84,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
               } ${item.disabled ? styles.menuItemDisabled : ""} ${
                 item.active ? styles.menuItemActive : ""
               }`}
+              data-action={item.key}
               onClick={() => handleItemClick(item)}
               disabled={item.disabled}
             >

@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Table, TableColumn } from "../components/molecules/Table";
-import { Button } from "../components/atoms/Button";
-import { Icon } from "../components/atoms/Icon";
 import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
 import { Badge } from "../components/atoms/Badge";
 import { StatCard } from "../components/atoms/StatCard";
+import { FilterBar } from "../components/molecules/FilterBar";
+import { Icon } from "../components/atoms/Icon";
+import { DateRangeField } from "../components/atoms/DateRangeField";
+import { IntegratedFilterBar } from "../components/atoms/IntegratedFilterBar";
 import {
   formatDate,
   formatTime,
@@ -199,6 +201,25 @@ const mockTransferVouchers: TransferVoucher[] = [
 const VoucherCKPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [, setFilters] = useState({
+    shippingStatus: [] as string[],
+  });
+
+  // Function to get current month date range in Vietnamese format
+  const getCurrentMonthDateRange = () => {
+    const now = new Date();
+    const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+
+    const formatDate = (date: Date) => {
+      const day = date.getDate().toString().padStart(2, "0");
+      const month = (date.getMonth() + 1).toString().padStart(2, "0");
+      const year = date.getFullYear();
+      return `${day}/${month}/${year}`;
+    };
+
+    return `${formatDate(firstDay)} - ${formatDate(lastDay)}`;
+  };
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
   // Select all functionality
@@ -447,7 +468,7 @@ const VoucherCKPage: React.FC = () => {
     },
     {
       key: "actions",
-      title: "Thao tác",
+      title: "THAO TÁC",
       align: "center",
       render: (_, record) => {
         const actionItems: DropdownItem[] = [
@@ -546,32 +567,7 @@ const VoucherCKPage: React.FC = () => {
 
   return (
     <div className={styles.voucherCKPage}>
-      <div className={styles.header}>
-        <div className={styles.titleSection}>
-          <h1>Phiếu Chuyển kho</h1>
-          <p>Quản lý phiếu chuyển kho giữa các kho</p>
-        </div>
-
-        <div className={styles.actions}>
-          <Button variant="outline" size="sm" icon={<Icon name="download" />}>
-            Export
-          </Button>
-          <Button variant="outline" size="sm" icon={<Icon name="printer" />}>
-            In soạn hàng
-          </Button>
-          <Button variant="outline" size="sm" icon={<Icon name="printer" />}>
-            In phiếu
-          </Button>
-          <Button variant="outline" size="sm" icon={<Icon name="import" />}>
-            Import
-          </Button>
-          <Button variant="primary" size="sm" icon={<Icon name="add" />}>
-            Tạo phiếu chuyển kho
-          </Button>
-        </div>
-      </div>
-
-      {/* StatCards Section */}
+      {/* StatCards Section - Moved to top */}
       <div className={styles.statCardsSection}>
         <StatCard
           title="Chờ báo kiện"
@@ -608,6 +604,82 @@ const VoucherCKPage: React.FC = () => {
           icon="check"
           color="purple"
         />
+      </div>
+
+      {/* Actions Section with integrated FilterBar */}
+      <div className={styles.header}>
+        <div className={styles.filterSection}>
+          <FilterBar
+            onFiltersChange={(filters) =>
+              console.log("Filters changed:", filters)
+            }
+          />
+        </div>
+        <div className={styles.actions}>
+          <IntegratedFilterBar
+            onFilterChange={(newFilters) => {
+              setFilters((prev) => ({ ...prev, ...newFilters }));
+              console.log("Filters changed:", newFilters);
+            }}
+          />
+          <DateRangeField
+            value={getCurrentMonthDateRange()}
+            placeholder="Chọn khoảng thời gian"
+            onDateChange={(startDate, endDate) => {
+              console.log("Date range changed:", { startDate, endDate });
+            }}
+          />
+          <button
+            className={styles.searchButton}
+            onClick={() => console.log("Search clicked")}
+            aria-label="Tìm kiếm"
+          >
+            <Icon name="search" size={14} />
+            <span>Tìm kiếm</span>
+          </button>
+          <Dropdown
+            items={[
+              {
+                key: "export",
+                label: "Export",
+                icon: "import",
+                onClick: () => console.log("Export clicked"),
+              },
+              {
+                key: "print_packing",
+                label: "In soạn hàng",
+                icon: "printer",
+                onClick: () => console.log("Print packing clicked"),
+              },
+              {
+                key: "print_voucher",
+                label: "In phiếu",
+                icon: "printer",
+                onClick: () => console.log("Print voucher clicked"),
+              },
+              {
+                key: "import",
+                label: "Import",
+                icon: "download",
+                onClick: () => console.log("Import clicked"),
+              },
+              {
+                key: "create_voucher",
+                label: "Thêm phiếu CK",
+                icon: "add",
+                onClick: () => console.log("Create voucher clicked"),
+              },
+              {
+                key: "delete",
+                label: "Xóa",
+                icon: "delete",
+                onClick: () => console.log("Delete clicked"),
+                danger: true,
+              },
+            ]}
+            placement="bottom-right"
+          />
+        </div>
       </div>
 
       <div className={styles.tableSection}>

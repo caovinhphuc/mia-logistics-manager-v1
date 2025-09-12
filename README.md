@@ -497,6 +497,20 @@ VoucherCKPage có 5 action buttons trong header:
 - **User preferences**: Lưu cài đặt người dùng
 - **Theme settings**: Lưu theme preferences
 
+### Layout Sidebar Toggle (Enhancement)
+
+Hệ thống layout sử dụng biến CSS động `--sidebar-current-width` được inject trực tiếp bởi `MainLayout` để đồng bộ phần Header và vùng nội dung khi thu gọn/mở rộng sidebar (click logo hoặc Ctrl+B).
+
+Chi tiết kỹ thuật:
+
+- `MainLayout.tsx` thiết lập inline style: `--sidebar-current-width: var(--sidebar-width)` khi mở hoặc `80px` khi thu gọn
+- `Header` và phần `.main` dùng biến này thay vì class modifier để tính `left` và `margin-left`
+- Giảm layout shift, transition mượt và dễ bảo trì (chỉ cần đổi 1 nơi nếu thay đổi width)
+- Trạng thái vẫn lưu qua `localStorage` key: `sidebar-open`
+- Collapsed width mặc định: `80px` (cập nhật tại hằng `COLLAPSED_WIDTH`)
+
+Nếu muốn đổi kích thước: chỉnh `COLLAPSED_WIDTH` trong `MainLayout.tsx` và bảo đảm style trong `Sidebar.module.scss` đồng nhất.
+
 ### Animations & Transitions
 
 - **Smooth sidebar**: Animation mượt mà
@@ -553,8 +567,8 @@ Dự án này được phát hành dưới [MIT License](LICENSE).
 
 ## 📞 Liên hệ
 
-- **Email**: contact@mia.vn
-- **Website**: https://mia.vn
+- **Email**: <contact@mia.vn>
+- **Website**: <https://mia.vn>
 - **GitHub**: [Repository URL]
 
 ---
@@ -577,7 +591,7 @@ Dự án này được phát hành dưới [MIT License](LICENSE).
 
 ---
 
-<div align="center">
-  <p>Được xây dựng với ❤️ bởi team MIA.vn</p>
-  <p>© 2024 MIA.vn. All rights reserved.</p>
-</div>
+---
+
+**Được xây dựng với ❤️ bởi team MIA.vn**  
+© 2024 MIA.vn. All rights reserved.

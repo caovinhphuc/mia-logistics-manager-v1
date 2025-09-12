@@ -265,7 +265,7 @@ const ProductsPage: React.FC = () => {
     },
     {
       key: "actions",
-      title: "Thao tác",
+      title: "THAO TÁC",
       align: "center",
       render: (_, record) => {
         const actionItems: DropdownItem[] = [

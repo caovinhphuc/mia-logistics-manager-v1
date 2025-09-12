@@ -1,88 +1,78 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import AuthService from "../../../services/authService";
-import { Button } from "../../atoms/Button";
+// src/components/organisms/Header/Header.tsx
+import React, { useState, useRef, useEffect } from "react";
 import { Icon } from "../../atoms/Icon";
+import { UserDropdown } from "../../atoms/UserDropdown";
 import styles from "./Header.module.scss";
 
 interface HeaderProps {
-  onMenuToggle: () => void;
-  sidebarOpen?: boolean;
+  title?: string;
+  subtitle?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  onMenuToggle,
-  sidebarOpen = true,
+  title = "Dashboard",
+  subtitle = "Chào mừng đến với hệ thống quản lý MIA.vn",
 }) => {
-  const navigate = useNavigate();
-  const [user] = useState(AuthService.getCurrentUser());
+  const [showNotifications, setShowNotifications] = useState(false);
+  const notificationsRef = useRef<HTMLDivElement>(null);
 
-  const handleLogout = async () => {
-    try {
-      const session = AuthService.getCurrentSession();
-      await AuthService.logout(session?.session_id);
-      navigate("/auth/login");
-    } catch (error) {
-      console.error("Logout error:", error);
-      // Force logout even if API call fails
-      navigate("/auth/login");
-    }
+  // Mock user data
+  const user = {
+    name: "Nguyễn Văn A",
+    role: "Quản trị viên",
+    avatar: "👤",
   };
 
+  const handleNotifications = () => {
+    setShowNotifications(!showNotifications);
+  };
+
+  const handleLogout = () => {
+    // Handle logout logic
+    console.log("Logout clicked");
+  };
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(event.target as Node)
+      ) {
+        setShowNotifications(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <header
-      className={`${styles.header} ${!sidebarOpen ? styles.headerSidebarClosed : ""}`}
-    >
+    <header className={styles.header}>
       <div className={styles.leftSection}>
-        {/* Logo removed - using sidebar logo instead */}
+        <div className={styles.pageTitle}>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.subtitle}>{subtitle}</p>
+        </div>
       </div>
 
       <div className={styles.rightSection}>
         <div className={styles.quickActions}>
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Icon name="notifications" />}
-            className={styles.iconButton}
+          <button
+            onClick={handleNotifications}
+            className={styles.notificationButton}
+            aria-label="Thông báo"
           >
-            Thông báo
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Icon name="settings" />}
-            className={styles.iconButton}
-          >
-            Cài đặt
-          </Button>
+            <Icon name="notifications" size={18} />
+            <span className={styles.badge}>3</span>
+          </button>
         </div>
 
-        <div className={styles.userSection}>
-          <div className={styles.userInfo}>
-            <span className={styles.userName}>
-              {user?.name || "Admin User"}
-            </span>
-            <span className={styles.userRole}>
-              {user?.role === "admin"
-                ? "Quản trị viên"
-                : user?.department || "Nhân viên"}
-            </span>
-          </div>
-          <div className={styles.avatar}>
-            <Icon name="people" size={20} />
-          </div>
-        </div>
-
-        <Button
-          variant="primary"
-          size="sm"
-          icon={<Icon name="logout" />}
-          className={styles.logoutButton}
-          onClick={handleLogout}
-        >
-          Đăng xuất
-        </Button>
+        <UserDropdown
+          user={user}
+          onLogout={handleLogout}
+          onNotifications={handleNotifications}
+        />
       </div>
     </header>
   );

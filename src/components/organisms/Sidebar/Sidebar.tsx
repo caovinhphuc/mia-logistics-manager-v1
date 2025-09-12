@@ -38,7 +38,7 @@ const menuItems = [
     icon: "file_text",
     submenu: [
       { path: "/vouchers/po", label: "Phiếu PO" },
-      { path: "/vouchers/ck", label: "Phiếu CK" },
+      { path: "/vouchers/ck", label: "Phiếu chuyển kho" },
       { path: "/vouchers/so", label: "Phiếu SO" },
       { path: "/vouchers/bh", label: "Phiếu BH" },
     ],
@@ -46,12 +46,13 @@ const menuItems = [
   { path: "/reports", label: "Báo cáo", icon: "analytics" },
   { path: "/finance", label: "Số quỹ", icon: "account_balance" },
   { path: "/settings", label: "Cấu hình", icon: "settings" },
+  { path: "/sidebar-demo", label: "Demo Sidebar", icon: "view_sidebar" },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
-  const [currentTime, setCurrentTime] = useState(new Date());
   // Only one submenu open at a time (accordion). Store as array for backward compat in localStorage.
   const [openSubmenus, setOpenSubmenus] = useState<string[]>([]);
+  const [currentTime, setCurrentTime] = useState(new Date());
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   // Load persisted submenu state
@@ -82,41 +83,54 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
     }
   }, [openSubmenus]);
 
-  // Update time every minute
+  // Update time every second
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
-    }, 60000);
+    }, 1000);
 
     return () => clearInterval(timer);
   }, []);
 
-  const formatDateTime = (date: Date) => {
-    return {
-      time: date.toLocaleTimeString("vi-VN", {
+  const toggleSubmenu = (label: string) => {
+    setOpenSubmenus((prev) => (prev[0] === label ? [] : [label]));
+  };
+
+  // Format time for Vietnam timezone
+  const formatTime = (date: Date, isCollapsed: boolean) => {
+    const vietnamTime = new Date(
+      date.toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" })
+    );
+
+    if (isCollapsed) {
+      // Show only time when collapsed
+      return vietnamTime.toLocaleTimeString("vi-VN", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
-      }),
-      date: date.toLocaleDateString("vi-VN", {
-        weekday: "short",
+      });
+    } else {
+      // Show full date and time when expanded
+      const dayOfWeek = vietnamTime.toLocaleDateString("vi-VN", {
+        weekday: "long",
+      });
+      const dateStr = vietnamTime.toLocaleDateString("vi-VN", {
         day: "2-digit",
         month: "2-digit",
-        year: "2-digit",
-      }),
-      fullDate: date.toLocaleDateString("vi-VN", {
-        weekday: "long",
         year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
-    };
-  };
+      });
+      const timeStr = vietnamTime.toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
 
-  const { time, date, fullDate } = formatDateTime(currentTime);
-
-  const toggleSubmenu = (label: string) => {
-    setOpenSubmenus((prev) => (prev[0] === label ? [] : [label]));
+      return {
+        dayOfWeek,
+        date: dateStr,
+        time: timeStr,
+      };
+    }
   };
 
   // Keyboard navigation between interactive items (nav links + groups)
@@ -157,37 +171,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         aria-label="Main sidebar navigation"
       >
         <div className={styles.header}>
-          <div className={styles.brandSection}>
-            <div
-              className={styles.logoContainer}
-              onClick={onToggle}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onToggle();
-                }
-              }}
-              title={isOpen ? "Thu nhỏ sidebar" : "Mở rộng sidebar"}
-            >
-              <span className={styles.logoIcon}>🏢</span>
-              <div className={styles.brandInfo}>
-                <h2 className={styles.title}>MIA.vn</h2>
-                <p className={styles.subtitle}>Quản lý thông minh</p>
-              </div>
-            </div>
-
-            <div className={styles.datetime}>
-              <div className={styles.timeDisplay}>
-                <span className={styles.time}>{time}</span>
-                <span className={styles.date}>{date}</span>
-              </div>
-              <div className={styles.fullDate} title={fullDate}>
-                {fullDate}
+          <div className={styles.logoIconWrapper} onClick={onToggle}>
+            <div className={styles.logoIcon}>
+              <div className={styles.gridLogo}>
+                <div className={styles.gridSquare}></div>
+                <div className={styles.gridSquare}></div>
+                <div className={styles.gridSquare}></div>
+                <div className={styles.gridSquare}></div>
               </div>
             </div>
           </div>
+          {isOpen && (
+            <div className={styles.logoTextWrapper}>
+              <div className={styles.logoText}>
+                <span className={styles.logoTitle}>MIA.vn</span>
+                <span className={styles.logoSubtitle}>Hệ thống quản lý</span>
+              </div>
+            </div>
+          )}
         </div>
 
         <nav className={styles.nav}>
@@ -265,6 +266,36 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
             );
           })}
         </nav>
+
+        {/* DateTime Section - Inside sidebar */}
+        <div className={styles.datetimeSection}>
+          {isOpen ? (
+            <div className={styles.expandedDateTime}>
+              {(() => {
+                const expandedTime = formatTime(currentTime, false);
+                if (typeof expandedTime === "object") {
+                  return (
+                    <>
+                      <div className={styles.dayOfWeek}>
+                        {expandedTime.dayOfWeek}
+                      </div>
+                      <div className={styles.date}>{expandedTime.date}</div>
+                      <div className={styles.time}>{expandedTime.time}</div>
+                    </>
+                  );
+                }
+                return null;
+              })()}
+            </div>
+          ) : (
+            <div className={styles.collapsedDateTime}>
+              {(() => {
+                const collapsedTime = formatTime(currentTime, true);
+                return typeof collapsedTime === "string" ? collapsedTime : "";
+              })()}
+            </div>
+          )}
+        </div>
       </div>
 
       {isOpen && <div className={styles.overlay} onClick={onToggle} />}

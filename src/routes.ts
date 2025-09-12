@@ -1,6 +1,6 @@
 import React from "react";
 import { createBrowserRouter } from "react-router-dom";
-import { MainLayout } from "./components/templates/MainLayout";
+import { AppLayout } from "./components/templates/AppLayout";
 import { AuthLayout } from "./components/templates/AuthLayout";
 import { ProtectedRoute } from "./components/features/auth/components/ProtectedRoute";
 import { PlaceholderPage } from "./components/atoms/PlaceholderPage";
@@ -14,6 +14,8 @@ import VoucherCKPage from "./pages/VoucherCKPage";
 import VoucherSOPage from "./pages/VoucherSOPage";
 import VoucherBHPage from "./pages/VoucherBHPage";
 import ButtonDemoPage from "./pages/ButtonDemoPage";
+import { SidebarDemoPage } from "./pages/SidebarDemoPage";
+import { HomePage } from "./pages/HomePage";
 
 export const router = createBrowserRouter([
   {
@@ -21,12 +23,20 @@ export const router = createBrowserRouter([
     element: React.createElement(
       ProtectedRoute,
       null,
-      React.createElement(MainLayout)
+      React.createElement(AppLayout)
     ),
     children: [
       {
-        index: true,
+        path: "home",
+        element: React.createElement(HomePage),
+      },
+      {
+        path: "dashboard",
         element: React.createElement(DashboardPage),
+      },
+      {
+        index: true,
+        element: React.createElement(HomePage),
       },
       {
         path: "products",
@@ -65,6 +75,10 @@ export const router = createBrowserRouter([
       {
         path: "button-demo",
         element: React.createElement(ButtonDemoPage),
+      },
+      {
+        path: "sidebar-demo",
+        element: React.createElement(SidebarDemoPage),
       },
     ],
   },

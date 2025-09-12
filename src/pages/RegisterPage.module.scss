@@ -263,8 +263,8 @@ input,
   }
 
   input[type="checkbox"]:checked + .checkmark {
-    background: #ff8a00;
-    border-color: #ff8a00;
+    background: #2563eb;
+    border-color: #2563eb;
 
     &::after {
       opacity: 1;
@@ -272,7 +272,7 @@ input,
   }
 
   a {
-    color: #ff8a00;
+    color: #2563eb;
     text-decoration: none;
     font-weight: 600;
 
@@ -343,7 +343,7 @@ input,
   color: #6b7280;
 
   a {
-    color: #ff8a00;
+    color: #2563eb;
     font-weight: 600;
     text-decoration: none;
 
