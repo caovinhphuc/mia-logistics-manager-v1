@@ -174,18 +174,6 @@
 // Actions styles
 .actions {
   display: flex;
-  gap: var(--space-2);
   justify-content: center;
   align-items: center;
-
-  @include mobile {
-    flex-direction: column;
-    gap: var(--space-1);
-
-    button {
-      width: 100%;
-      font-size: var(--font-size-xs);
-      padding: var(--space-1) var(--space-2);
-    }
-  }
 }

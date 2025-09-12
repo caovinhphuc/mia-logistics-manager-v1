@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Table, TableColumn } from "../components/molecules/Table";
 import { Button } from "../components/atoms/Button";
 import { Icon } from "../components/atoms/Icon";
+import { Dropdown, DropdownItem } from "../components/atoms/Dropdown";
 import {
   formatDateTimeForTable,
   getRelativeTime,
@@ -185,13 +186,13 @@ const ProductsPage: React.FC = () => {
     },
     {
       key: "price",
-      title: "Giá (₫)",
+      title: "Giá",
       dataIndex: "price",
       align: "right",
       sortable: true,
       sorter: (a, b) => a.price - b.price,
       render: (value) => (
-        <span className={styles.price}>₫{value.toLocaleString("vi-VN")}</span>
+        <span className={styles.price}>{value.toLocaleString("vi-VN")} ₫</span>
       ),
     },
     {
@@ -267,34 +268,35 @@ const ProductsPage: React.FC = () => {
       key: "actions",
       title: "Thao tác",
       align: "center",
-      render: (_, record) => (
-        <div className={styles.actions}>
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Icon name="view" size={14} />}
-            onClick={() => console.log("View", record.id)}
-          >
-            Xem
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Icon name="edit" size={14} />}
-            onClick={() => console.log("Edit", record.id)}
-          >
-            Sửa
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Icon name="delete" size={14} />}
-            onClick={() => console.log("Delete", record.id)}
-          >
-            Xóa
-          </Button>
-        </div>
-      ),
+      render: (_, record) => {
+        const actionItems: DropdownItem[] = [
+          {
+            key: "view",
+            label: "Xem",
+            icon: "view",
+            onClick: () => console.log("View", record.id),
+          },
+          {
+            key: "edit",
+            label: "Sửa",
+            icon: "edit",
+            onClick: () => console.log("Edit", record.id),
+          },
+          {
+            key: "delete",
+            label: "Xóa",
+            icon: "delete",
+            onClick: () => console.log("Delete", record.id),
+            danger: true,
+          },
+        ];
+
+        return (
+          <div className={styles.actions}>
+            <Dropdown items={actionItems} placement="bottom-right" />
+          </div>
+        );
+      },
     },
   ];
 

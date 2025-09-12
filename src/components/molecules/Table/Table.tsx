@@ -92,6 +92,19 @@ export const Table = <T extends Record<string, any>>({
     });
   };
 
+  // Scroll functions
+  const scrollLeft = () => {
+    if (tableWrapperRef.current) {
+      tableWrapperRef.current.scrollBy({ left: -200, behavior: "smooth" });
+    }
+  };
+
+  const scrollRight = () => {
+    if (tableWrapperRef.current) {
+      tableWrapperRef.current.scrollBy({ left: 200, behavior: "smooth" });
+    }
+  };
+
   // Add scroll event listener
   useEffect(() => {
     const wrapper = tableWrapperRef.current;
@@ -213,6 +226,28 @@ export const Table = <T extends Record<string, any>>({
         <div
           className={`${styles.scrollIndicator} ${styles.scrollBottom} ${!scrollState.canScrollBottom ? styles.hidden : ""}`}
         />
+
+        {/* Scroll buttons */}
+        <div className={`${styles.scrollButtons} ${styles.scrollButtonsLeft}`}>
+          <button
+            className={styles.scrollButton}
+            onClick={scrollLeft}
+            disabled={!scrollState.canScrollLeft}
+            aria-label="Cuộn trái"
+          >
+            <Icon name="arrow_left" size={16} />
+          </button>
+        </div>
+        <div className={`${styles.scrollButtons} ${styles.scrollButtonsRight}`}>
+          <button
+            className={styles.scrollButton}
+            onClick={scrollRight}
+            disabled={!scrollState.canScrollRight}
+            aria-label="Cuộn phải"
+          >
+            <Icon name="arrow_right" size={16} />
+          </button>
+        </div>
 
         <table
           className={`${styles.table} ${styles[`table--${size}`]} ${

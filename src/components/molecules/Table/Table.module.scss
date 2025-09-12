@@ -96,6 +96,57 @@
   }
 }
 
+// Scroll buttons
+.scrollButtons {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  gap: var(--space-1);
+
+  &.scrollButtonsLeft {
+    left: var(--space-2);
+  }
+
+  &.scrollButtonsRight {
+    right: var(--space-2);
+  }
+}
+
+.scrollButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+
+  &:hover {
+    background: var(--color-gray-50);
+    border-color: var(--color-gray-300);
+    color: var(--color-gray-700);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    background: var(--color-gray-100);
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--color-gray-100);
+  }
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -108,23 +159,25 @@
 
     .tableHeader,
     .tableCell {
-      padding: var(--space-2) var(--space-3);
+      padding: var(--space-1) var(--space-2);
     }
   }
 
   &--middle {
+    font-size: var(--font-size-xs);
+
     .tableHeader,
     .tableCell {
-      padding: var(--space-3) var(--space-4);
+      padding: var(--space-2) var(--space-3);
     }
   }
 
   &--large {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
 
     .tableHeader,
     .tableCell {
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-3) var(--space-4);
     }
   }
 

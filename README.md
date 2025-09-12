@@ -133,6 +133,7 @@ mia-vn/
 │   │   ├── atoms/         # Basic UI components
 │   │   │   ├── Button/    # Button component
 │   │   │   ├── Icon/      # Icon component
+│   │   │   ├── Dropdown/  # Dropdown menu component
 │   │   │   └── LoadingSpinner/ # Loading component
 │   │   ├── molecules/     # Composite components
 │   │   │   └── Table/     # Data table with sorting & pagination
@@ -299,7 +300,20 @@ Dự án đã được cấu hình PWA với:
 - **Vietnamese localization**: Định dạng ngày giờ Việt Nam
 - **Scroll functionality**: Cuộn dọc/ngang với custom scrollbar
 - **Scroll indicators**: Visual cues cho khả năng cuộn
-- **Currency display**: Hiển thị đơn vị tiền tệ trong tiêu đề
+- **Scroll buttons**: Nút cuộn trái/phải cho UX tốt hơn
+- **Compact design**: Kích thước nội dung nhỏ gọn, cân đối
+- **Dropdown actions**: Menu 3 chấm tiết kiệm không gian
+- **Currency format**: Định dạng tiền tệ sau số (29.990.000 ₫)
+
+### Dropdown Component
+
+- **Menu actions**: Dropdown 3 chấm cho các thao tác
+- **Icon support**: Hiển thị icon cho mỗi action
+- **Danger actions**: Highlight actions nguy hiểm (xóa)
+- **Placement options**: 4 vị trí dropdown (top/bottom, left/right)
+- **Click outside**: Tự động đóng khi click bên ngoài
+- **Keyboard navigation**: Hỗ trợ phím tắt
+- **Responsive**: Hoạt động tốt trên mobile
 
 ### Date & Time Formatting
 
