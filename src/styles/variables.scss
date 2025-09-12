@@ -27,12 +27,16 @@
   // Typography
   --font-family-primary:
     "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-size-xs: 0.75rem; // 12px
-  --font-size-sm: 0.875rem; // 14px
-  --font-size-base: 1rem; // 16px
-  --font-size-lg: 1.125rem; // 18px
-  --font-size-xl: 1.25rem; // 20px
-  --font-size-2xl: 1.5rem; // 24px
+  --font-size-xxxs: 0.625rem; // 10px - Very small text
+  --font-size-xxs: 0.6875rem; // 11px - Extra small text
+  --font-size-xs: 0.75rem; // 12px - Small text
+  --font-size-sm: 0.8125rem; // 13px - Small-medium text (reduced from 14px)
+  --font-size-base: 0.875rem; // 14px - Base text (reduced from 16px)
+  --font-size-md: 1rem; // 16px - Medium text
+  --font-size-lg: 1.125rem; // 18px - Large text
+  --font-size-xl: 1.25rem; // 20px - Extra large text
+  --font-size-2xl: 1.5rem; // 24px - 2X large text
+  --font-size-3xl: 1.875rem; // 30px - 3X large text
 
   // Spacing (8-point grid system)
   --space-1: 0.25rem; // 4px

@@ -443,7 +443,7 @@ const VoucherCKPage: React.FC = () => {
           columns={columns}
           dataSource={currentData}
           rowKey="id"
-          size="small"
+          size="middle"
           bordered
           hoverable
           striped

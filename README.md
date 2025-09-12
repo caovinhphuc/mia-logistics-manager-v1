@@ -187,7 +187,17 @@ mia-vn/
 Dự án sử dụng design system nhất quán với:
 
 - **Color Palette**: Theme màu cam chuyên nghiệp (#ff7800)
-- **Typography**: Roboto font family
+- **Typography**: Roboto font family với 10 size variants
+  - `xxxs`: 10px - Very small text
+  - `xxs`: 11px - Extra small text  
+  - `xs`: 12px - Small text
+  - `sm`: 13px - Small-medium text
+  - `base`: 14px - Base text
+  - `md`: 16px - Medium text
+  - `lg`: 18px - Large text
+  - `xl`: 20px - Extra large text
+  - `2xl`: 24px - 2X large text
+  - `3xl`: 30px - 3X large text
 - **Spacing**: 8-point grid system
 - **Components**: Atomic design methodology
 - **Responsive**: Mobile-first approach
@@ -340,6 +350,8 @@ Dự án đã được cấu hình PWA với:
 - **Page size selector**: Tùy chỉnh số dòng hiển thị (10, 20, 50, 100)
 - **Scroll functionality**: Cuộn trái/phải với nút điều khiển
 - **Enhanced typography**: Font family, weight, size, line-height chuẩn
+- **Extended font sizes**: 10 font sizes từ xxxs (10px) đến 3xl (30px)
+- **Compact design**: Font size nhỏ hơn cho table và components
 - **Responsive design**: Giao diện thân thiện mobile
 - **Consistent styling**: Đồng nhất với design system
 

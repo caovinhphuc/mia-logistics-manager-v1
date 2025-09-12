@@ -111,16 +111,16 @@
 .voucherCode {
   font-family: var(--font-family-base);
   font-weight: 600;
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
   color: var(--color-gray-900);
 }
 
 .voucherId {
   font-family: var(--font-family-base);
   font-weight: 400;
-  font-size: var(--font-size-xs);
-  line-height: 1.3;
+  font-size: var(--font-size-xxs);
+  line-height: 1.2;
   color: var(--color-gray-500);
 }
 
@@ -134,24 +134,24 @@
 .warehouseCode {
   font-family: var(--font-family-base);
   font-weight: 600;
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
   color: var(--color-gray-900);
 }
 
 .warehouseName {
   font-family: var(--font-family-base);
   font-weight: 400;
-  font-size: var(--font-size-xs);
-  line-height: 1.3;
+  font-size: var(--font-size-xxs);
+  line-height: 1.2;
   color: var(--color-gray-600);
 }
 
 .warehouseLocation {
   font-family: var(--font-family-base);
   font-weight: 400;
-  font-size: var(--font-size-xs);
-  line-height: 1.3;
+  font-size: var(--font-size-xxs);
+  line-height: 1.2;
   color: var(--color-gray-500);
   font-style: italic;
 }
