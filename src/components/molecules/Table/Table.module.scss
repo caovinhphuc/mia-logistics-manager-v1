@@ -1,0 +1,258 @@
+@import "../../../styles/variables.scss";
+@import "../../../styles/mixins.scss";
+
+.tableContainer {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+  overflow: hidden;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-900);
+
+  // Size variants
+  &--small {
+    font-size: var(--font-size-xs);
+
+    .tableHeader,
+    .tableCell {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+
+  &--middle {
+    .tableHeader,
+    .tableCell {
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+
+  &--large {
+    font-size: var(--font-size-base);
+
+    .tableHeader,
+    .tableCell {
+      padding: var(--space-4) var(--space-5);
+    }
+  }
+
+  // Bordered variant
+  &Bordered {
+    border: 1px solid var(--color-gray-200);
+
+    .tableHeader,
+    .tableCell {
+      border: 1px solid var(--color-gray-200);
+    }
+  }
+
+  // Striped variant
+  &Striped {
+    .tableBody tr:nth-child(even) {
+      background-color: var(--color-gray-50);
+    }
+  }
+
+  // Hoverable variant
+  &Hoverable {
+    .tableBody tr:hover {
+      background-color: var(--color-primary-light);
+      transition: background-color 0.2s ease;
+    }
+  }
+}
+
+.tableHead {
+  background-color: var(--color-gray-50);
+  border-bottom: 2px solid var(--color-gray-200);
+}
+
+.tableHeader {
+  font-weight: 600;
+  color: var(--color-gray-700);
+  text-align: left;
+  position: relative;
+  user-select: none;
+
+  &.sortable {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-gray-100);
+    }
+  }
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sortIcon {
+  display: flex;
+  align-items: center;
+  color: var(--color-gray-400);
+  transition: color 0.2s ease;
+
+  &Inactive {
+    opacity: 0.3;
+  }
+}
+
+.tableBody {
+  tr {
+    border-bottom: 1px solid var(--color-gray-100);
+    transition: all 0.2s ease;
+  }
+}
+
+.tableCell {
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+// Loading state
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+  color: var(--color-gray-600);
+  gap: var(--space-3);
+}
+
+.loadingIcon {
+  animation: spin 1s linear infinite;
+  color: var(--color-primary);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Empty state
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+  color: var(--color-gray-500);
+  gap: var(--space-3);
+}
+
+.emptyIcon {
+  color: var(--color-gray-300);
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-gray-200);
+  background-color: var(--color-gray-50);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+
+  @include mobile {
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: center;
+  }
+}
+
+.paginationInfo {
+  font-weight: 500;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-base);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.paginationPage {
+  font-weight: 600;
+  color: var(--color-gray-700);
+  min-width: 80px;
+  text-align: center;
+}
+
+// Responsive design
+@include responsive-table;
+
+// Mobile optimizations
+@include mobile {
+  .tableContainer {
+    border-radius: var(--radius-base);
+    margin: 0 var(--space-2);
+  }
+
+  .pagination {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-xs);
+  }
+
+  .paginationButton {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+// Tablet optimizations
+@include tablet {
+  .tableContainer {
+    margin: 0 var(--space-3);
+  }
+}
+
+// Desktop optimizations
+@include desktop {
+  .tableContainer {
+    margin: 0;
+  }
+}

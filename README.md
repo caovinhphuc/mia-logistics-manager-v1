@@ -135,6 +135,7 @@ mia-vn/
 │   │   │   ├── Icon/      # Icon component
 │   │   │   └── LoadingSpinner/ # Loading component
 │   │   ├── molecules/     # Composite components
+│   │   │   └── Table/     # Data table with sorting & pagination
 │   │   ├── organisms/     # Complex components
 │   │   │   ├── Header/    # Header với user info
 │   │   │   └── Sidebar/   # Sidebar với navigation
@@ -163,6 +164,8 @@ mia-vn/
 │   │   └── globals.scss   # Global styles
 │   ├── types/             # TypeScript type definitions
 │   │   └── authTypes.ts   # Auth types
+│   ├── utils/             # Utility functions
+│   │   └── dateUtils.ts   # Vietnamese date formatting
 │   ├── routes.ts          # Route configuration
 │   ├── App.tsx            # Main app component
 │   └── index.tsx          # App entry point
@@ -284,6 +287,24 @@ Dự án đã được cấu hình PWA với:
 ---
 
 ## 🎮 Tính năng nâng cao
+
+### Table Component
+
+- **Responsive design**: Tự động adapt trên mobile/tablet
+- **Sorting**: Sắp xếp dữ liệu theo cột
+- **Pagination**: Phân trang với navigation
+- **Custom rendering**: Render cell tùy chỉnh
+- **Row actions**: Click, double-click events
+- **Loading states**: Loading và empty states
+- **Vietnamese localization**: Định dạng ngày giờ Việt Nam
+
+### Date & Time Formatting
+
+- **Vietnamese locale**: Định dạng dd/MM/yyyy và 24h
+- **Relative time**: "2 ngày trước", "Vừa xong"
+- **Timezone support**: Asia/Ho_Chi_Minh
+- **Multiple formats**: Short, medium, long, full
+- **Today/Yesterday detection**: Highlight ngày hôm nay/hôm qua
 
 ### Keyboard Shortcuts
 

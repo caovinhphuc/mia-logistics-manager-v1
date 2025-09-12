@@ -1,0 +1,265 @@
+import React, { useState, useMemo } from "react";
+import { Icon } from "../../atoms/Icon";
+import styles from "./Table.module.scss";
+
+export interface TableColumn<T = any> {
+  key: string;
+  title: string;
+  dataIndex?: string;
+  width?: number;
+  align?: "left" | "center" | "right";
+  sortable?: boolean;
+  render?: (value: any, record: T, index: number) => React.ReactNode;
+  sorter?: (a: T, b: T) => number;
+}
+
+export interface TableProps<T = any> {
+  columns: TableColumn<T>[];
+  dataSource: T[];
+  loading?: boolean;
+  pagination?: {
+    current: number;
+    pageSize: number;
+    total: number;
+    onChange: (page: number, pageSize: number) => void;
+  };
+  rowKey?: string | ((record: T) => string);
+  onRow?: (
+    record: T,
+    index: number
+  ) => {
+    onClick?: () => void;
+    onDoubleClick?: () => void;
+    className?: string;
+    style?: React.CSSProperties;
+  };
+  className?: string;
+  size?: "small" | "middle" | "large";
+  bordered?: boolean;
+  striped?: boolean;
+  hoverable?: boolean;
+  emptyText?: string;
+  showHeader?: boolean;
+}
+
+export const Table = <T extends Record<string, any>>({
+  columns,
+  dataSource,
+  loading = false,
+  pagination,
+  rowKey = "id",
+  onRow,
+  className = "",
+  size = "middle",
+  bordered = false,
+  striped = false,
+  hoverable = true,
+  emptyText = "Không có dữ liệu",
+  showHeader = true,
+}: TableProps<T>) => {
+  const [sortConfig, setSortConfig] = useState<{
+    key: string;
+    direction: "asc" | "desc";
+  } | null>(null);
+
+  // Sort data
+  const sortedData = useMemo(() => {
+    if (!sortConfig) return dataSource;
+
+    return [...dataSource].sort((a, b) => {
+      const column = columns.find((col) => col.key === sortConfig.key);
+      if (!column?.sorter) return 0;
+
+      const result = column.sorter(a, b);
+      return sortConfig.direction === "asc" ? result : -result;
+    });
+  }, [dataSource, sortConfig, columns]);
+
+  // Handle sort
+  const handleSort = (column: TableColumn<T>) => {
+    if (!column.sortable) return;
+
+    setSortConfig((prev) => {
+      if (prev?.key === column.key) {
+        return prev.direction === "asc"
+          ? { key: column.key, direction: "desc" }
+          : null;
+      }
+      return { key: column.key, direction: "asc" };
+    });
+  };
+
+  // Get row key
+  const getRowKey = (record: T, index: number): string => {
+    if (typeof rowKey === "function") {
+      return rowKey(record);
+    }
+    return record[rowKey] || index.toString();
+  };
+
+  // Render cell content
+  const renderCell = (column: TableColumn<T>, record: T, index: number) => {
+    const value = column.dataIndex ? record[column.dataIndex] : undefined;
+
+    if (column.render) {
+      return column.render(value, record, index);
+    }
+
+    return value;
+  };
+
+  // Render sort icon
+  const renderSortIcon = (column: TableColumn<T>) => {
+    if (!column.sortable) return null;
+
+    const isActive = sortConfig?.key === column.key;
+    const direction = isActive ? sortConfig.direction : null;
+
+    return (
+      <span className={styles.sortIcon}>
+        {direction === "asc" ? (
+          <Icon name="arrow_up" size={12} />
+        ) : direction === "desc" ? (
+          <Icon name="arrow_down" size={12} />
+        ) : (
+          <Icon name="arrow_up" size={12} className={styles.sortIconInactive} />
+        )}
+      </span>
+    );
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className={`${styles.tableContainer} ${className}`}>
+        <div className={styles.loading}>
+          <Icon name="sync" size={24} className={styles.loadingIcon} />
+          <span>Đang tải dữ liệu...</span>
+        </div>
+      </div>
+    );
+  }
+
+  // Empty state
+  if (!dataSource.length) {
+    return (
+      <div className={`${styles.tableContainer} ${className}`}>
+        <div className={styles.empty}>
+          <Icon name="inventory" size={48} className={styles.emptyIcon} />
+          <span>{emptyText}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${styles.tableContainer} ${className}`}>
+      <div className={styles.tableWrapper}>
+        <table
+          className={`${styles.table} ${styles[`table--${size}`]} ${
+            bordered ? styles.tableBordered : ""
+          } ${striped ? styles.tableStriped : ""} ${
+            hoverable ? styles.tableHoverable : ""
+          }`}
+        >
+          {showHeader && (
+            <thead className={styles.tableHead}>
+              <tr>
+                {columns.map((column) => (
+                  <th
+                    key={column.key}
+                    className={`${styles.tableHeader} ${
+                      column.sortable ? styles.sortable : ""
+                    }`}
+                    style={{
+                      width: column.width,
+                      textAlign: column.align || "left",
+                    }}
+                    onClick={() => handleSort(column)}
+                  >
+                    <div className={styles.headerContent}>
+                      <span>{column.title}</span>
+                      {renderSortIcon(column)}
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          )}
+
+          <tbody className={styles.tableBody}>
+            {sortedData.map((record, index) => {
+              const rowProps = onRow?.(record, index) || {};
+              const key = getRowKey(record, index);
+
+              return (
+                <tr
+                  key={key}
+                  className={rowProps.className}
+                  style={rowProps.style}
+                  onClick={rowProps.onClick}
+                  onDoubleClick={rowProps.onDoubleClick}
+                >
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className={styles.tableCell}
+                      style={{
+                        textAlign: column.align || "left",
+                      }}
+                      data-label={column.title}
+                    >
+                      {renderCell(column, record, index)}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      {pagination && (
+        <div className={styles.pagination}>
+          <div className={styles.paginationInfo}>
+            Hiển thị {(pagination.current - 1) * pagination.pageSize + 1} -{" "}
+            {Math.min(
+              pagination.current * pagination.pageSize,
+              pagination.total
+            )}{" "}
+            trong tổng số {pagination.total} mục
+          </div>
+
+          <div className={styles.paginationControls}>
+            <button
+              className={styles.paginationButton}
+              disabled={pagination.current <= 1}
+              onClick={() =>
+                pagination.onChange(pagination.current - 1, pagination.pageSize)
+              }
+            >
+              <Icon name="arrow_left" size={16} />
+            </button>
+
+            <span className={styles.paginationPage}>
+              Trang {pagination.current}
+            </span>
+
+            <button
+              className={styles.paginationButton}
+              disabled={
+                pagination.current * pagination.pageSize >= pagination.total
+              }
+              onClick={() =>
+                pagination.onChange(pagination.current + 1, pagination.pageSize)
+              }
+            >
+              <Icon name="arrow_right" size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

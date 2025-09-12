@@ -8,6 +8,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import DashboardPage from "./pages/DashboardPage";
+import ProductsPage from "./pages/ProductsPage";
 
 export const router = createBrowserRouter([
   {
@@ -24,10 +25,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "products",
-        element: React.createElement(PlaceholderPage, {
-          title: "Sản phẩm",
-          description: "Quản lý sản phẩm",
-        }),
+        element: React.createElement(ProductsPage),
       },
       {
         path: "orders",
