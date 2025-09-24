@@ -30,13 +30,61 @@ class AuthService {
   // Kiểm tra trạng thái đăng nhập
   isAuthenticated(): boolean {
     const state = store.getState();
-    return state.auth.isAuthenticated;
+
+    // Check Redux state first
+    if (state.auth.isAuthenticated && state.auth.user) {
+      return true;
+    }
+
+    // Fallback to localStorage check
+    try {
+      const savedAuth = localStorage.getItem("mia_auth_state");
+      if (savedAuth) {
+        const authData = JSON.parse(savedAuth);
+        if (authData.isAuthenticated && authData.user && authData.expiresAt) {
+          // Check if token is expired
+          if (Date.now() > authData.expiresAt) {
+            localStorage.removeItem("mia_auth_state");
+            return false;
+          }
+          return true;
+        }
+      }
+    } catch (error) {
+      console.error("Error checking auth from localStorage:", error);
+      localStorage.removeItem("mia_auth_state");
+    }
+
+    return false;
   }
 
   // Lấy thông tin user hiện tại
   getCurrentUser() {
     const state = store.getState();
-    return state.auth.user;
+
+    // Check Redux state first
+    if (state.auth.user) {
+      return state.auth.user;
+    }
+
+    // Fallback to localStorage
+    try {
+      const savedAuth = localStorage.getItem("mia_auth_state");
+      if (savedAuth) {
+        const authData = JSON.parse(savedAuth);
+        if (
+          authData.user &&
+          authData.expiresAt &&
+          Date.now() <= authData.expiresAt
+        ) {
+          return authData.user;
+        }
+      }
+    } catch (error) {
+      console.error("Error getting user from localStorage:", error);
+    }
+
+    return null;
   }
 
   // Đăng nhập
@@ -106,6 +154,19 @@ class AuthService {
 
   // Kiểm tra session hết hạn
   isSessionExpired(): boolean {
+    try {
+      const savedAuth = localStorage.getItem("mia_auth_state");
+      if (savedAuth) {
+        const authData = JSON.parse(savedAuth);
+        if (authData.expiresAt) {
+          return Date.now() > authData.expiresAt;
+        }
+      }
+    } catch (error) {
+      console.error("Error checking session expiry:", error);
+    }
+
+    // Fallback to session check
     const session = this.getCurrentSession();
     if (!session) return true;
 
@@ -114,16 +175,12 @@ class AuthService {
 
   // Health check
   async healthCheck(): Promise<HealthCheckResult> {
-    try {
-      // TODO: Replace with real API call
-      // const response = await fetch('/api/health');
-      // return await response.json();
+    // TODO: Replace with real API call
+    // const response = await fetch('/api/health');
+    // return await response.json();
 
-      // Mock health check
-      return { status: "healthy", message: "Server is running" };
-    } catch (error) {
-      return { status: "unhealthy", message: "Server connection failed" };
-    }
+    // Mock health check
+    return { status: "healthy", message: "Server is running" };
   }
 
   // Đăng ký
@@ -157,20 +214,15 @@ class AuthService {
   async forgotPassword(
     email: string
   ): Promise<{ success: boolean; message?: string }> {
-    try {
-      // TODO: Replace with real API call
-      // const response = await fetch('/api/auth/forgot-password', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ email })
-      // });
+    // TODO: Replace with real API call
+    // const response = await fetch('/api/auth/forgot-password', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ email })
+    // });
 
-      // Mock forgot password
-      return { success: true, message: "Email đã được gửi" };
-    } catch (error) {
-      console.error("Forgot password error:", error);
-      return { success: false, message: "Gửi email thất bại" };
-    }
+    // Mock forgot password
+    return { success: true, message: "Email đã được gửi" };
   }
 }
 

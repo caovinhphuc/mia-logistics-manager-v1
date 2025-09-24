@@ -83,6 +83,36 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    path: "/login",
+    element: React.createElement(AuthLayout),
+    children: [
+      {
+        index: true,
+        element: React.createElement(LoginPage),
+      },
+    ],
+  },
+  {
+    path: "/register",
+    element: React.createElement(AuthLayout),
+    children: [
+      {
+        index: true,
+        element: React.createElement(RegisterPage),
+      },
+    ],
+  },
+  {
+    path: "/forgot-password",
+    element: React.createElement(AuthLayout),
+    children: [
+      {
+        index: true,
+        element: React.createElement(ForgotPasswordPage),
+      },
+    ],
+  },
+  {
     path: "/auth",
     element: React.createElement(AuthLayout),
     children: [

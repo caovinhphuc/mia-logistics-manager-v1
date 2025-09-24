@@ -1,0 +1,81 @@
+{
+  "name": "mia-logistics-server",
+  "version": "1.0.0",
+  "description": "MIA Logistics Manager Backend API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write src/",
+    "seed": "node src/utils/seed.js",
+    "build": "echo 'No build step required for Node.js'",
+    "docker:build": "docker build -t mia-logistics-server .",
+    "docker:run": "docker run -p 5000:5000 mia-logistics-server"
+  },
+  "keywords": [
+    "logistics",
+    "management",
+    "api",
+    "nodejs",
+    "express",
+    "google-sheets",
+    "jwt",
+    "authentication"
+  ],
+  "author": "MIA Logistics Team",
+  "license": "MIT",
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dompurify": "^3.0.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "google-auth-library": "^9.15.1",
+    "google-spreadsheet": "^4.1.5",
+    "googleapis": "^160.0.0",
+    "handlebars": "^4.7.8",
+    "helmet": "^7.1.0",
+    "hpp": "^0.2.3",
+    "html-to-text": "^9.0.5",
+    "jsdom": "^23.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "mjml": "^4.16.1",
+    "morgan": "^1.10.0",
+    "node-cron": "^4.2.1",
+    "node-telegram-bot-api": "^0.66.0",
+    "nodemailer": "^6.9.7",
+    "pug": "^3.0.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.1.1",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mia-logistics/mia-logistics-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mia-logistics/mia-logistics-manager/issues"
+  },
+  "homepage": "https://github.com/mia-logistics/mia-logistics-manager#readme"
+}

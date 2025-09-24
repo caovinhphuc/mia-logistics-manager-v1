@@ -35,6 +35,7 @@ import {
   CarOutlined,
   CheckOutlined,
   ImportOutlined,
+  MenuFoldOutlined,
 } from "@ant-design/icons";
 import React from "react";
 
@@ -76,6 +77,7 @@ const iconMap = {
   check: CheckOutlined,
   more: MoreOutlined,
   import: ImportOutlined,
+  view_sidebar: MenuFoldOutlined,
 };
 
 interface IconProps {

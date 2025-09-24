@@ -1,6 +1,6 @@
 // src/components/organisms/Header/Header.module.scss
-@import "../../../styles/variables.scss";
-@import "../../../styles/mixins.scss";
+@use "../../../styles/variables.scss" as *;
+@use "../../../styles/mixins.scss" as *;
 
 .header {
   height: var(--header-height);

@@ -1,5 +1,5 @@
 // src/pages/OrderDetailPage.module.scss
-@import '../styles/variables.scss';
+@use "../styles/variables.scss" as *;
 
 .orderDetailPage {
   padding: 1.5rem;

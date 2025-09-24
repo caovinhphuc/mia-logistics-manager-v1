@@ -1,5 +1,5 @@
 {
-  "name": "mia-vn",
+  "name": "mia-logistics-manager-v1",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -14,6 +14,7 @@
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "classnames": "^2.5.1",
+    "glob": "11.0.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-redux": "^9.2.0",
@@ -24,6 +25,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "dev": "webpack serve --config webpack.config.js --mode development",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

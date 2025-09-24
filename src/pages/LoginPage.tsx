@@ -202,7 +202,9 @@ const LoginPage: React.FC = () => {
           setErrors({
             general:
               result.error ||
-              `Thông tin đăng nhập không chính xác. Còn ${5 - newAttempts} lần thử.`,
+              `Thông tin đăng nhập không chính xác. Còn ${
+                5 - newAttempts
+              } lần thử.`,
           });
         }
       }
@@ -224,39 +226,10 @@ const LoginPage: React.FC = () => {
   return (
     <div className={styles.loginPage}>
       <div className={styles.header}>
-        <div className={styles.logo}>
-          <h1>🏢 MIA.vn</h1>
-        </div>
-        <h2>Chào mừng trở lại!</h2>
-        <p>Đăng nhập để tiếp tục quản lý doanh nghiệp của bạn</p>
-
-        {/* Server Status Indicator */}
-        <div className={`${styles.serverStatus} ${styles[serverStatus]}`}>
-          {serverStatus === "checking" && (
-            <>
-              <Icon name="settings" size={12} />
-              <span>Đang kiểm tra kết nối...</span>
-            </>
-          )}
-          {serverStatus === "online" && (
-            <>
-              <Icon name="view" size={12} />
-              <span>Kết nối server thành công</span>
-            </>
-          )}
-          {serverStatus === "offline" && (
-            <>
-              <Icon name="close" size={12} />
-              <span>Không thể kết nối server</span>
-            </>
-          )}
-        </div>
-
-        {/* Debug Test Button - Temporary */}
-        <button
-          type="button"
+        <div
+          className={styles.logo}
           onClick={async () => {
-            console.log("🧪 Testing API from UI...");
+            console.log("🧪 Testing API from Logo click...");
             try {
               const healthCheck = await AuthService.healthCheck();
               console.log("Health check result:", healthCheck);
@@ -266,10 +239,37 @@ const LoginPage: React.FC = () => {
               alert(`Error: ${error?.message || "Unknown error"}`);
             }
           }}
-          className={styles.debugButton}
+          style={{ cursor: "pointer" }}
         >
-          🧪 Test API Connection
-        </button>
+          <div className={styles.gridIcon}>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
+          </div>
+          <div className={styles.logoText}>
+            <span className={styles.mainText}>MIA.vn</span>
+            <span className={styles.subText}>
+              Hệ thống quản lý
+              <span
+                className={`${styles.statusDot} ${styles[serverStatus]}`}
+              ></span>
+            </span>
+          </div>
+        </div>
+        <h1>Chào mừng trở lại!</h1>
+        <p>Đăng nhập để tiếp tục quản lý doanh nghiệp của bạn</p>
       </div>
 
       {/* General Error Message */}
@@ -293,8 +293,8 @@ const LoginPage: React.FC = () => {
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <div className={styles.formGroup}>
           <label htmlFor="email">
-            <Icon name="people" size={16} />
-            Email
+            <Icon name="mail" size={16} />
+            Địa chỉ Email
           </label>
           <input
             id="email"
@@ -302,7 +302,7 @@ const LoginPage: React.FC = () => {
             value={email}
             onChange={handleEmailChange}
             onBlur={() => handleFieldBlur("email")}
-            placeholder="Nhập email của bạn"
+            placeholder="Nhập địa chỉ email của bạn"
             required
             autoComplete="email"
             className={errors.email ? styles.error : ""}
@@ -328,7 +328,7 @@ const LoginPage: React.FC = () => {
               value={password}
               onChange={handlePasswordChange}
               onBlur={() => handleFieldBlur("password")}
-              placeholder="Nhập mật khẩu"
+              placeholder="Nhập mật khẩu của bạn"
               required
               autoComplete="current-password"
               className={errors.password ? styles.error : ""}
@@ -398,24 +398,22 @@ const LoginPage: React.FC = () => {
             </button>
           </div>
         </div>
-
-        <div className={styles.footer}>
-          <p>
-            Chưa có tài khoản?{" "}
-            <button
-              type="button"
-              className={styles.signupLink}
-              disabled={isLoading}
-              onClick={() => navigate("/auth/register")}
-            >
-              Đăng ký ngay
-            </button>
-          </p>
-          <p className={styles.securityNote}>
-            🔒 Bảo mật với mã hóa SSL 256-bit
-          </p>
-        </div>
       </form>
+
+      <div className={styles.footer}>
+        <p>
+          Chưa có tài khoản?{" "}
+          <button
+            type="button"
+            className={styles.signupLink}
+            disabled={isLoading}
+            onClick={() => navigate("/auth/register")}
+          >
+            Đăng ký ngay
+          </button>
+        </p>
+        <p className={styles.securityNote}>🔒 Bảo mật với mã hóa SSL 256-bit</p>
+      </div>
     </div>
   );
 };

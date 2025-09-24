@@ -1,6 +1,6 @@
 // src/components/templates/AppLayout/AppLayout.module.scss
-@import "../../../styles/variables.scss";
-@import "../../../styles/mixins.scss";
+@use "../../../styles/variables.scss" as *;
+@use "../../../styles/mixins.scss" as *;
 
 // The layout now relies on a runtime injected CSS variable --sidebar-current-width
 // which resolves to either the expanded width (var(--sidebar-width)) or the

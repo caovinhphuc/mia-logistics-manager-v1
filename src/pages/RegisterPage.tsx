@@ -1,10 +1,10 @@
 // src/pages/RegisterPage.tsx
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/atoms/Button";
 import { Icon } from "../components/atoms/Icon";
 import AuthService, { RegisterData } from "../services/authService";
-import styles from "./RegisterPage.module.scss";
+import styles from "./LoginPage.module.scss"; // Sử dụng cùng style với LoginPage
 
 const initialForm: RegisterData = {
   email: "",
@@ -22,7 +22,25 @@ const RegisterPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const [serverStatus, setServerStatus] = useState<
+    "checking" | "online" | "offline"
+  >("checking");
   const navigate = useNavigate();
+
+  // Check server status on mount
+  useEffect(() => {
+    const checkServerStatus = async () => {
+      try {
+        const healthCheck = await AuthService.healthCheck();
+        setServerStatus(
+          healthCheck.status === "healthy" ? "online" : "offline"
+        );
+      } catch {
+        setServerStatus("offline");
+      }
+    };
+    checkServerStatus();
+  }, []);
 
   const validate = useCallback(() => {
     const e: Record<string, string> = {};
@@ -61,169 +79,198 @@ const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className={styles.registerPage}>
-      <div className={styles.card}>
-        <div className={styles.header}>
-          <div className={styles.logo}>
-            <Icon name="people" size={32} />
+    <div className={styles.loginPage}>
+      <div className={styles.header}>
+        <div
+          className={styles.logo}
+          onClick={async () => {
+            console.log("🧪 Testing API from Logo click...");
+            try {
+              const healthCheck = await AuthService.healthCheck();
+              console.log("Health check result:", healthCheck);
+              alert(`Health Check: ${JSON.stringify(healthCheck)}`);
+            } catch (error: any) {
+              console.error("Test error:", error);
+              alert(`Error: ${error?.message || "Unknown error"}`);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+        >
+          <div className={styles.gridIcon}>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
+            <div className={styles.gridRow}>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+              <div className={styles.gridCell}></div>
+            </div>
           </div>
-          <h2>Đăng ký tài khoản</h2>
-          <p className={styles.subtitle}>
-            Tạo tài khoản mới để truy cập hệ thống
-          </p>
+          <div className={styles.logoText}>
+            <span className={styles.mainText}>MIA.vn</span>
+            <span className={styles.subText}>
+              Hệ thống quản lý
+              <span
+                className={`${styles.statusDot} ${styles[serverStatus]}`}
+              ></span>
+            </span>
+          </div>
+        </div>
+        <h1>Đăng ký tài khoản</h1>
+        <p>Tạo tài khoản mới để truy cập hệ thống</p>
+      </div>
+
+      {serverMessage && (
+        <div
+          className={`${styles.generalError} ${serverMessage.includes("thành công") ? styles.success : styles.error}`}
+          style={
+            serverMessage.includes("thành công")
+              ? {
+                  background: "rgba(76, 175, 80, 0.1)",
+                  borderColor: "#4caf50",
+                  color: "#2e7d32",
+                }
+              : {
+                  background: "rgba(244, 67, 54, 0.1)",
+                  borderColor: "#f44336",
+                  color: "#c62828",
+                }
+          }
+        >
+          <Icon
+            name={serverMessage.includes("thành công") ? "success" : "warning"}
+            size={16}
+          />
+          {serverMessage}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate className={styles.form}>
+        <div className={styles.formGroup}>
+          <label htmlFor="fullName">
+            <Icon name="people" size={16} />
+            Họ tên đầy đủ
+          </label>
+          <input
+            id="fullName"
+            type="text"
+            value={form.fullName}
+            onChange={handleChange("fullName")}
+            placeholder="Nhập họ tên đầy đủ của bạn"
+            className={errors.fullName ? styles.error : ""}
+            required
+            autoComplete="name"
+            disabled={loading}
+          />
+          {errors.fullName && (
+            <span className={styles.errorText} role="alert">
+              {errors.fullName}
+            </span>
+          )}
         </div>
 
-        {serverMessage && (
-          <div
-            className={`${styles.serverMessage} ${serverMessage.includes("thành công") ? styles.success : styles.error}`}
-          >
-            <Icon
-              name={
-                serverMessage.includes("thành công") ? "success" : "warning"
-              }
-              size={16}
+        <div className={styles.formGroup}>
+          <label htmlFor="email">
+            <Icon name="mail" size={16} />
+            Địa chỉ Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange("email")}
+            placeholder="Nhập địa chỉ email của bạn"
+            className={errors.email ? styles.error : ""}
+            required
+            autoComplete="email"
+            disabled={loading}
+          />
+          {errors.email && (
+            <span className={styles.errorText} role="alert">
+              {errors.email}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.formGroup}>
+          <label htmlFor="password">
+            <Icon name="settings" size={16} />
+            Mật khẩu
+          </label>
+          <div className={styles.passwordContainer}>
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              value={form.password}
+              onChange={handleChange("password")}
+              placeholder="Nhập mật khẩu của bạn"
+              className={errors.password ? styles.error : ""}
+              required
+              autoComplete="new-password"
+              disabled={loading}
             />
-            {serverMessage}
+            <button
+              type="button"
+              className={styles.passwordToggle}
+              onClick={() => setShowPassword(!showPassword)}
+              title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+              aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+              disabled={loading}
+            >
+              <Icon name={showPassword ? "close" : "view"} size={16} />
+            </button>
           </div>
-        )}
+          {errors.password && (
+            <span className={styles.errorText} role="alert">
+              {errors.password}
+            </span>
+          )}
+        </div>
 
-        <form onSubmit={handleSubmit} noValidate className={styles.form}>
-          <div className={styles.field}>
-            <label>
-              <Icon name="people" size={14} />
-              Họ tên
-            </label>
-            <div className={styles.inputWrapper}>
-              <input
-                value={form.fullName}
-                onChange={handleChange("fullName")}
-                placeholder="Nhập họ tên đầy đủ"
-                className={errors.fullName ? styles.inputError : ""}
-              />
-            </div>
-            {errors.fullName && (
-              <span className={styles.error}>
-                <Icon name="warning" size={12} />
-                {errors.fullName}
-              </span>
-            )}
-          </div>
-
-          <div className={styles.field}>
-            <label>
-              <Icon name="mail" size={14} />
-              Email
-            </label>
-            <div className={styles.inputWrapper}>
-              <input
-                type="email"
-                value={form.email}
-                onChange={handleChange("email")}
-                placeholder="Nhập địa chỉ email"
-                className={errors.email ? styles.inputError : ""}
-              />
-            </div>
-            {errors.email && (
-              <span className={styles.error}>
-                <Icon name="warning" size={12} />
-                {errors.email}
-              </span>
-            )}
-          </div>
-
-          <div className={styles.field}>
-            <label>
-              <Icon name="lock" size={14} />
-              Mật khẩu
-            </label>
-            <div className={styles.passwordWrapper}>
-              <input
-                type={showPassword ? "text" : "password"}
-                value={form.password}
-                onChange={handleChange("password")}
-                placeholder="Tối thiểu 6 ký tự"
-                className={errors.password ? styles.inputError : ""}
-              />
-              <button
-                type="button"
-                className={styles.toggle}
-                onClick={() => setShowPassword(!showPassword)}
-                title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-              >
-                <Icon name={showPassword ? "close" : "view"} size={16} />
-              </button>
-            </div>
-            {errors.password && (
-              <span className={styles.error}>
-                <Icon name="warning" size={12} />
-                {errors.password}
-              </span>
-            )}
-          </div>
-
-          <div className={styles.fieldInline}>
-            <div className={styles.inlineGroup}>
-              <label>
-                <Icon name="team" size={14} />
-                Phòng ban
-              </label>
-              <div className={styles.inputWrapper}>
-                <input
-                  value={form.department}
-                  onChange={handleChange("department")}
-                  placeholder="VD: IT, Marketing"
-                />
-              </div>
-            </div>
-            <div className={styles.inlineGroup}>
-              <label>
-                <Icon name="people" size={14} />
-                Vai trò
-              </label>
-              <div className={styles.inputWrapper}>
-                <select
-                  value={form.role}
-                  onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className={styles.select}
-                >
-                  <option value="user">Nhân viên</option>
-                  <option value="manager">Quản lý</option>
-                  <option value="admin">Quản trị viên</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.terms}>
-            <label className={styles.checkboxLabel}>
-              <input type="checkbox" required />
-              <span className={styles.checkmark}></span>
+        <div className={styles.formOptions}>
+          <label className={styles.checkbox}>
+            <input type="checkbox" required disabled={loading} />
+            <span>
               Tôi đồng ý với <Link to="/terms">Điều khoản sử dụng</Link> và{" "}
               <Link to="/privacy">Chính sách bảo mật</Link>
-            </label>
-          </div>
+            </span>
+          </label>
+        </div>
 
+        <div className={styles.actionButtons}>
           <Button
             type="submit"
             variant="primary"
-            size="lg"
+            size="sm"
             loading={loading}
             disabled={loading}
             className={styles.submitButton}
-            icon={!loading ? <Icon name="add" size={16} /> : undefined}
           >
-            {loading ? "Đang tạo tài khoản..." : "Tạo tài khoản"}
+            {loading ? "Đang tạo tài khoản..." : "TẠO TÀI KHOẢN"}
           </Button>
-        </form>
-
-        <div className={styles.footer}>
-          <div className={styles.divider}>
-            <span>hoặc</span>
-          </div>
-          <p>
-            Đã có tài khoản? <Link to="/auth/login">Đăng nhập ngay</Link>
-          </p>
         </div>
+      </form>
+
+      <div className={styles.footer}>
+        <p>
+          Đã có tài khoản?{" "}
+          <button
+            type="button"
+            className={styles.signupLink}
+            onClick={() => navigate("/auth/login")}
+            disabled={loading}
+          >
+            Đăng nhập ngay
+          </button>
+        </p>
+        <p className={styles.securityNote}>🔒 Bảo mật với mã hóa SSL 256-bit</p>
       </div>
     </div>
   );

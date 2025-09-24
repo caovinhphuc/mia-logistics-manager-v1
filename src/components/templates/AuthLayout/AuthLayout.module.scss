@@ -1,6 +1,6 @@
 // src/components/templates/AuthLayout/AuthLayout.module.scss
-@import '../../../styles/variables.scss';
-@import '../../../styles/mixins.scss';
+@use "../../../styles/variables.scss" as *;
+@use "../../../styles/mixins.scss" as *;
 
 .authLayout {
   min-height: 100vh;

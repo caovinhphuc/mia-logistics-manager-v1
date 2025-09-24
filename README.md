@@ -1,9 +1,6 @@
 # MIA.vn - Hệ thống Quản lý Kinh doanh Thông minh
 
-<div align="center">
-  <img src="public/logo192.png" alt="Logo MIA.vn" width="120" height="120">
-
-  <h3>🚀 Ứng dụng quản lý kinh doanh hiện đại với React & TypeScript</h3>
+🚀 Ứng dụng quản lý kinh doanh hiện đại với React & TypeScript
 
 [![React](https://img.shields.io/badge/React-19.1.1-blue.svg)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-blue.svg)](https://www.typescriptlang.org/)
@@ -226,17 +223,17 @@ Cấu hình trong `tailwind.config.js`:
 
 ```javascript
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        primary: "#ff7800",
+        primary: '#ff7800',
         // ... custom colors
       },
     },
   },
   plugins: [],
-};
+}
 ```
 
 ### PostCSS
@@ -249,7 +246,7 @@ module.exports = {
     tailwindcss: {},
     autoprefixer: {},
   },
-};
+}
 ```
 
 ---
@@ -406,21 +403,25 @@ Component hiển thị thống kê với 4 loại card khác nhau:
 Button component hỗ trợ 5 kích thước khác nhau:
 
 - **XS (Extra Small)**: 24px height, font-size-xxs (10px)
+
   - Padding: 4px 8px, gap: 4px
   - Icon: 12x12px, Spinner: 12x12px
   - Phù hợp cho: Icon buttons, compact UI
 
 - **SM (Small)**: 32px height, font-size-sm (12px)
+
   - Padding: 8px 12px, gap: 4px
   - Icon: 14x14px, Spinner: 14x14px
   - Phù hợp cho: Action buttons, form controls
 
 - **MD (Medium)**: 40px height, font-size-base (13px)
+
   - Padding: 12px 16px, gap: 8px
   - Icon: 16x16px, Spinner: 16x16px
   - Phù hợp cho: Standard buttons (default)
 
 - **LG (Large)**: 48px height, font-size-lg (16px)
+
   - Padding: 16px 24px, gap: 8px
   - Icon: 18x18px, Spinner: 18x18px
   - Phù hợp cho: Primary actions, CTA buttons
@@ -443,18 +444,22 @@ Button component hỗ trợ 5 kích thước khác nhau:
 VoucherCKPage có 5 action buttons trong header:
 
 - **Export**: Export data ra file Excel
+
   - Icon: download, Variant: outline, Size: sm
   - Chức năng: Xuất dữ liệu bảng ra file Excel
 
 - **In soạn hàng**: In danh sách soạn hàng
+
   - Icon: printer, Variant: outline, Size: sm
   - Chức năng: In danh sách sản phẩm cần soạn hàng
 
 - **In phiếu**: In phiếu chuyển kho
+
   - Icon: printer, Variant: outline, Size: sm
   - Chức năng: In phiếu chuyển kho chi tiết
 
 - **Import**: Import dữ liệu từ file
+
   - Icon: import, Variant: outline, Size: sm
   - Chức năng: Import dữ liệu từ file Excel/CSV
 
@@ -593,5 +598,5 @@ Dự án này được phát hành dưới [MIT License](LICENSE).
 
 ---
 
-**Được xây dựng với ❤️ bởi team MIA.vn**  
+**Được xây dựng với ❤️ bởi team MIA.vn**
 © 2024 MIA.vn. All rights reserved.
